@@ -135,7 +135,7 @@
 	} \
 }while(0)
 
-#define ArrayShrinkToFit(arr) { \
+#define ArrayShrinkToFit(arr) do{ \
 	void* temp = realloc((arr)->items, sizeof((arr)->items[0]) * (arr)->size); \
 	if (temp == NULL) { \
 		fprintf(stderr, "Can't shrink array.\n"); \
@@ -144,6 +144,6 @@
 	} \
 	(arr)->items = temp; \
 	(arr)->capacity = arr->size; \
-}
+}while(0)
 
 #endif
