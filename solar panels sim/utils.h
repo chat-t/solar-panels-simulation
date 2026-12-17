@@ -39,6 +39,7 @@ typedef enum {
 } Blocks;
 
 DEFINE_ARRAY(Zone, Zones)
-
+const char* intToStr(int num);
+void waitTillInput();
 
 #endif
