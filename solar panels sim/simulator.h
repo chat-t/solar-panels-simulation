@@ -9,6 +9,6 @@ void initZones(Zones* zones);
 void processInput(char input, bool* pause, Zones* zones);
 void insertZone(char grid[HEIGHT][WIDTH], Zone zone);
 bool isFaulty(Zone zone, Zones zones);
-const char* intToStr(int num);
+int calculateTotalDemand(Zones* zones);
 
 #endif

@@ -14,3 +14,11 @@ const char* intToStr(int num) {
 void waitTillInput() {
 	char ch = _getch();
 }
+
+void DevMsg(char* msg) {
+
+}
+
+void print(char* msg, ...) {
+
+}

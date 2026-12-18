@@ -1,9 +1,11 @@
 #include "utils.h"
 #include "simulator.h"
 
+
 void initGrid(char grid[HEIGHT][WIDTH]) {
-	for (int y = 0; y < HEIGHT; y++) {
-		for (int x = 0; x < WIDTH; x++) {
+	grid[0][0] = BLOCK_CURSOR;
+	for (int y = 1; y < HEIGHT; y++) {
+		for (int x = 1; x < WIDTH; x++) {
 			grid[y][x] = BLOCK_empty;
 		}
 	}
@@ -17,13 +19,14 @@ void initZones(Zones* zones) {
 	/// Generate 4 random residential zones.
 	for (int i = 0; i < 4; i++) {
 		Zone Residential;
-		Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH)) ;
-		Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT)) ;
+		Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
+		Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
 		Residential.demand = (rand() % 31) + 10;
 		Residential.type = 'R';
+		sprintf_s(Residential.id, 5 * sizeof(char), "R%d", i);
 		while (isFaulty(Residential, *zones)) {
-			Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH)) ;
-			Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT)) ;
+			Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
+			Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
 		}
 		insertZone(grid, Residential);
 		ArrayPush(zones, Residential);
@@ -32,13 +35,13 @@ void initZones(Zones* zones) {
 	/// Generate 3 random industrial zones.
 	for (int i = 0; i < 3; i++) {
 		Zone Industrial;
-		Industrial.xPos = (rand() % (WIDTH - ZONE_WIDTH));
-		Industrial.yPos = (rand() % (HEIGHT - ZONE_HEIGHT));
+		Industrial.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN;
+		Industrial.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN;
 		Industrial.demand = (rand() % 31) + 20;
 		Industrial.type = 'I';
 		while (isFaulty(Industrial, *zones)) {
-			Industrial.xPos = (rand() % (WIDTH - ZONE_WIDTH)) ;
-			Industrial.yPos = (rand() % (HEIGHT - ZONE_HEIGHT)) ;
+			Industrial.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
+			Industrial.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
 		}
 		insertZone(grid, Industrial);
 		ArrayPush(zones, Industrial);
@@ -47,17 +50,25 @@ void initZones(Zones* zones) {
 	/// Generate 2 random hospital zones.
 	for (int i = 0; i < 2; i++) {
 		Zone Hospital;
-		Hospital.xPos = (rand() % (WIDTH - ZONE_WIDTH)) ;
-		Hospital.yPos = (rand() % (HEIGHT - ZONE_HEIGHT)) ;
+		Hospital.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
+		Hospital.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
 		Hospital.demand = (rand() % 151) + 50;
 		Hospital.type = 'H';
 		while (isFaulty(Hospital, *zones)) {
-			Hospital.xPos = (rand() % (WIDTH - ZONE_WIDTH)) ;
-			Hospital.yPos = (rand() % (HEIGHT - ZONE_HEIGHT)) ;
+			Hospital.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
+			Hospital.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
 		}
 		insertZone(grid, Hospital);
 		ArrayPush(zones, Hospital);
 	}
+}
+
+int calculateTotalDemand(Zones* zones) {
+	int totalDemand = 0;
+	for (int i = 0; i < zones->size; i++) {
+		totalDemand += zones->items[i].demand;
+	}
+	return totalDemand;
 }
 
 void insertZone(char grid[HEIGHT][WIDTH], Zone zone) {
@@ -103,22 +114,106 @@ bool isFaulty(Zone zone, Zones zones) {
 }
 
 void processInput(char input, bool* pause, Zones* zones) {
-	ArrayClear(zones);
 	switch (input) {
 		case 'Q': {
-			exit(EXIT_SUCCESS);
 		}
 		case 'q': {
 			exit(EXIT_SUCCESS);
 		} break;
-		case 'r': {
+
+		case 'l': {
+		};
+		case 'L': {
+			ArrayClear(zones);
 			initGrid(grid);
 			initZones(zones);
-		}
-		case 'R': {
-			initGrid(grid);
-			initZones(zones);
+			cursorPosX = 0;
+			cursorPosY = 0;
+			prevObject = BLOCK_empty;
 		} break;
+
+		case 'w': {
+		};
+		case 'W': {
+			if (cursorPosY == 0) {
+				grid[cursorPosY][cursorPosX] = BLOCK_empty;
+				cursorPosY = HEIGHT - 1;
+				prevObject = grid[cursorPosY][cursorPosX];
+				grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+				break;
+			}
+			grid[cursorPosY][cursorPosX] = prevObject;
+			cursorPosY--;
+			prevObject = grid[cursorPosY][cursorPosX];
+			grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+		} break;
+
+		case 'a': {
+		};
+		case 'A': {
+			if (cursorPosX == 0) {
+				grid[cursorPosY][cursorPosX] = BLOCK_empty;
+				cursorPosX = WIDTH - 1;
+				prevObject = grid[cursorPosY][cursorPosX];
+				grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+				break;
+			}
+			grid[cursorPosY][cursorPosX] = prevObject;
+			cursorPosX--;
+			prevObject = grid[cursorPosY][cursorPosX];
+			grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+		} break;
+
+		case 's': {
+		};
+		case 'S': {
+			if (cursorPosY == HEIGHT - 1) {
+				grid[cursorPosY][cursorPosX] = BLOCK_empty;
+				cursorPosY = 0;
+				prevObject = grid[cursorPosY][cursorPosX];
+				grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+				break;
+			}
+			grid[cursorPosY][cursorPosX] = prevObject;
+			cursorPosY++;
+			prevObject = grid[cursorPosY][cursorPosX];
+			grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+		} break;
+
+		case 'd': {
+		};
+		case 'D': {
+			if (cursorPosX == WIDTH - 1) {
+				grid[cursorPosY][cursorPosX] = BLOCK_empty;
+				cursorPosX = 0;
+				prevObject = grid[cursorPosY][cursorPosX];
+				grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+				break;
+			}
+			grid[cursorPosY][cursorPosX] = prevObject;
+			cursorPosX++;
+			prevObject = grid[cursorPosY][cursorPosX];
+			grid[cursorPosY][cursorPosX] = BLOCK_CURSOR;
+		} break;
+
+		case 'p': {
+		};
+		case 'P': {
+			if (prevObject == BLOCK_empty) {
+				grid[cursorPosY][cursorPosX] = BLOCK_panel;
+				prevObject = BLOCK_panel;
+			}
+		} break;
+
+		case 'r': {
+		};
+		case 'R': {
+			if (prevObject == BLOCK_panel) {
+				prevObject = BLOCK_empty;
+			}
+		} break;
+
+
 		case ' ': {
 			*pause = !(*pause);
 		}

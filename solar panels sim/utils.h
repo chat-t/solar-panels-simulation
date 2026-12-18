@@ -18,14 +18,36 @@
 #define ZONE_HEIGHT 7
 #define ZONE_WIDTH 9
 
+#define ZONE_MARGIN 2
+
+#define clearScreen() printf("\033[H\033[J")
+#define gotoxy(x,y) printf("\033[%d;%dH", (y), (x))
+
+#define resetCursor() (gotoxy(1,1))
+#define hideCursor() (printf("\033[?25l"))
+#define showCursor() (printf("\033[?25h"))
+#define enableAlternateConsole() (printf("\033[?1049h"))
+#define disableAlternateConsole() (printf("\033[?1049l"))
+
 extern char grid[HEIGHT][WIDTH];
+extern int cursorPosX;
+extern int cursorPosY;
+extern char prevObject;
 
 typedef struct {
 	int demand;
 	int xPos;
 	int yPos;
 	char type;
+	char id[5];
 } Zone;
+DEFINE_ARRAY(Zone, Zones)
+
+typedef struct {
+	float dustLevel;
+	int nominalOutput;
+	char panelCategory;
+} Panel;
 
 typedef enum {
 	BLOCK_empty,
@@ -36,10 +58,13 @@ typedef enum {
 	BLOCK_bottomLeft,
 	BLOCK_bottomRight,
 	BLOCK_panel,
+	BLOCK_CURSOR,
+	BLOCK_CLOUD,
 } Blocks;
 
-DEFINE_ARRAY(Zone, Zones)
 const char* intToStr(int num);
 void waitTillInput();
+void DevMsg(char* msg);
+void print(char* msg);
 
 #endif

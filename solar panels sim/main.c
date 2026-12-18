@@ -4,13 +4,18 @@
 
 char grid[HEIGHT][WIDTH];
 
+int cursorPosX = 0;
+int cursorPosY = 0;
+char prevObject = BLOCK_empty;
+
 int main() {
-	///Game loop
+	/// Game loop
 	SetConsoleOutputCP(CP_UTF8);
 	bool Running = true;
 	Zones zones;
 	initGrid(grid);
 	initZones(&zones);
+	int totalDemand = calculateTotalDemand(&zones);
 	hideCursor();
 	enableAlternateConsole();
 	while (true) {
@@ -25,4 +30,5 @@ int main() {
 	disableAlternateConsole();
 
 	waitTillInput();
+
 }

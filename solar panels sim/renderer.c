@@ -49,15 +49,19 @@ void printGrid(char grid[HEIGHT][WIDTH]) {
 					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG PANEL_GRAY"%s"RESET_COLOR, PANEL);
 				} break;
 
+				case BLOCK_CURSOR: {
+					prevOffset = offset;
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLINK FAKE_TRANSLUCENT"%s"RESET_COLOR, CURSOR);
+				} break;
 
 				case 'R': {
 					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG RESIDENTIAL_GREEN"R"RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG RESIDENTIAL_BLUE"R"RESET_COLOR);
 				} break;
 
 				case 'H': {
 					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG HOSPITAL_BLUE"H"RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG HOSPITAL_RED"H"RESET_COLOR);
 				} break;
 
 				case 'I': {
