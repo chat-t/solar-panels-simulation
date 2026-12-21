@@ -27,6 +27,13 @@ typedef struct {
 	char type;
 } Zone;
 
+typedef struct {
+	int output;
+	int xPos;
+	int yPos;
+	int dustprecent;
+} Panel;
+
 typedef enum {
 	BLOCK_empty,
 	BLOCK_topLeft,
@@ -42,4 +49,5 @@ DEFINE_ARRAY(Zone, Zones)
 const char* intToStr(int num);
 void waitTillInput();
 
+DEFINE_ARRAY(Panel, Panels)
 #endif

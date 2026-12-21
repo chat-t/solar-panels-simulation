@@ -1,7 +1,7 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
-alhankalees.h
+
 char grid[HEIGHT][WIDTH];
 
 int main() {

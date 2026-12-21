@@ -21,6 +21,7 @@
 #define BOTTOM_LEFT "\xE2\x94\x94"
 #define BOTTOM_RIGHT "\xE2\x94\x98"
 #define PANEL "#"
+#define CLOUD "~"
 #define GLYPH_SIZE 4
 
 #define BUF_SIZE ((WIDTH * BG_BYTE_SIZE * GLYPH_SIZE) + 1)

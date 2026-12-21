@@ -144,6 +144,6 @@
 	} \
 	(arr)->items = temp; \
 	(arr)->capacity = arr->size; \
-}while(0)
+}while(0) 
 
 #endif
