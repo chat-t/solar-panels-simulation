@@ -2,117 +2,120 @@
 #include "renderer.h"
 
 void printGrid(char grid[HEIGHT][WIDTH]) {
-	resetCursor();
 	for (int y = 0; y < HEIGHT; y++) {
 		char buf[BUF_SIZE];
 		int offset = 0;
 		int prevOffset = 0;
 		for (int x = 0; x < WIDTH; x++) {
+			prevOffset = offset;
 			switch (grid[y][x]) {
 				case BLOCK_empty: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG" "RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG DIMMED EMPTY RESET_COLOR);
 				}break;
 
+				case BLOCK_zone: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG " " RESET_COLOR);
+				} break;
+
 				case BLOCK_topLeft: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"%s"RESET_COLOR, TOP_LEFT);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG TOP_LEFT RESET_COLOR);
 				} break;
 
 				case BLOCK_topRight: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"%s"RESET_COLOR, TOP_RIGHT);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG TOP_RIGHT RESET_COLOR);
 				} break;
 
 				case BLOCK_bar: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"%s"RESET_COLOR, BAR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG BAR RESET_COLOR);
 				} break;
 
 				case BLOCK_wall: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"%s"RESET_COLOR, WALL);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG WALL RESET_COLOR);
 				} break;
 
 				case BLOCK_bottomLeft: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"%s"RESET_COLOR, BOTTOM_LEFT);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG BOTTOM_LEFT RESET_COLOR);
 				} break;
 
 				case BLOCK_bottomRight: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"%s"RESET_COLOR, BOTTOM_RIGHT);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG BOTTOM_RIGHT RESET_COLOR);
 				} break;
 
 				case BLOCK_panel: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG PANEL_GRAY"%s"RESET_COLOR, PANEL);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG PANEL_GRAY PANEL RESET_COLOR);
 				} break;
 
 				case BLOCK_CURSOR: {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLINK FAKE_TRANSLUCENT"%s"RESET_COLOR, CURSOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLINK FAKE_TRANSLUCENT CURSOR RESET_COLOR);
 				} break;
 
 				case 'R': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG RESIDENTIAL_BLUE"R"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG RESIDENTIAL_BLUE"R"RESET_COLOR);
 				} break;
 
 				case 'H': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG HOSPITAL_RED"H"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG HOSPITAL_RED"H"RESET_COLOR);
 				} break;
 
 				case 'I': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG PANEL_GRAY"I"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG PANEL_GRAY"I"RESET_COLOR);
 				} break;
 
 				case 'W': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"W"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"W"RESET_COLOR);
 				} break;
 
 				case '0': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"0"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"0"RESET_COLOR);
 				} break;
 				case '1': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"1"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"1"RESET_COLOR);
 				} break;
 				case '2': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"2"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"2"RESET_COLOR);
 				} break;
 				case '3': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"3"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"3"RESET_COLOR);
 				} break;
 				case '4': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"4"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"4"RESET_COLOR);
 				} break;
 				case '5': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"5"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"5"RESET_COLOR);
 				} break;
 				case '6': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"6"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"6"RESET_COLOR);
 				} break;
 				case '7': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"7"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"7"RESET_COLOR);
 				} break;
 				case '8': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"8"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"8"RESET_COLOR);
 				} break;
 				case '9': {
-					prevOffset = offset;
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK_BG"8"RESET_COLOR);
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG"8"RESET_COLOR);
 				} break;
 
 				default: {

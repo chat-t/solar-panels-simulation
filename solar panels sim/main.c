@@ -6,6 +6,8 @@ char grid[HEIGHT][WIDTH];
 
 int cursorPosX = 0;
 int cursorPosY = 0;
+int panelInventory = 0;
+int panelCount = 0;
 char prevObject = BLOCK_empty;
 
 int main() {
@@ -18,9 +20,17 @@ int main() {
 	int totalDemand = calculateTotalDemand(&zones);
 	hideCursor();
 	enableAlternateConsole();
+	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
 	while (true) {
 		if (Running) {
+			/*printf("Panels : %d / %d\n", panelCount, panelInventory);
+			gotoxy(19, 1);
+			printf(CLEAR_REMAINING_LINE);
+			gotoxy(1, 2);*/
+			resetCursor();
 			printGrid(grid);
+			/// Detect power entering a zone
+			detectZonePower(&zones);
 			Sleep(250);
 		}
 		if (_kbhit()) {
@@ -28,7 +38,6 @@ int main() {
 		}
 	}
 	disableAlternateConsole();
-
 	waitTillInput();
 
 }

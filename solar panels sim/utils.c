@@ -19,6 +19,6 @@ void DevMsg(char* msg) {
 
 }
 
-void print(char* msg, ...) {
+void print(char* msg) {
 
 }

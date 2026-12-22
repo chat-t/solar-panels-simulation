@@ -80,14 +80,6 @@ void insertZone(char grid[HEIGHT][WIDTH], Zone zone) {
 	grid[y][x + w - 1] = BLOCK_topRight;
 	grid[y + h - 1][x] = BLOCK_bottomLeft;
 	grid[y + h - 1][x + w - 1] = BLOCK_bottomRight;
-	char demandStr[5];
-	strcpy_s(demandStr, 5*sizeof(char), intToStr(zone.demand));
-	grid[y + h / 2 + 1][x + h / 2 - 1] = '0';
-	grid[y + h / 2 + 1][x + h / 2] = (demandStr[2] == 0) ? '0' : demandStr[2];
-	grid[y + h / 2 + 1][x + h / 2 + 1] = (demandStr[1] == 0) ? '0' : demandStr[1];
-	grid[y + h / 2 + 1][x + h / 2 + 2] = (demandStr[0] == 0) ? '0' : demandStr[0];
-	grid[y + h / 2 + 1][x + h / 2 + 3] = 'W';
-	grid[y + h/2 - 1][x + w/2] = zone.type;
 	for (int i = x + 1; i < zone.xPos + w - 1; i++) {
 		grid[y][i] = BLOCK_bar;
 		grid[y + h - 1][i] = BLOCK_bar;
@@ -96,6 +88,19 @@ void insertZone(char grid[HEIGHT][WIDTH], Zone zone) {
 		grid[i][x] = BLOCK_wall;
 		grid[i][x + w - 1] = BLOCK_wall;
 	}
+	for (int i = y + 1; i < zone.yPos + w - 3; i++) {
+		for (int j = x + 1; j < zone.xPos + h + 1; j++) {
+			grid[i][j] = BLOCK_zone;
+		}
+	}
+	char demandStr[5];
+	strcpy_s(demandStr, 5 * sizeof(char), intToStr(zone.demand));
+	grid[y + h / 2 + 1][x + h / 2 - 1] = '0';
+	grid[y + h / 2 + 1][x + h / 2] = (demandStr[2] == 0) ? '0' : demandStr[2];
+	grid[y + h / 2 + 1][x + h / 2 + 1] = (demandStr[1] == 0) ? '0' : demandStr[1];
+	grid[y + h / 2 + 1][x + h / 2 + 2] = (demandStr[0] == 0) ? '0' : demandStr[0];
+	grid[y + h / 2 + 1][x + h / 2 + 3] = 'W';
+	grid[y + h/2 - 1][x + w/2] = zone.type;
 }
 
 bool isFaulty(Zone zone, Zones zones) {
@@ -114,10 +119,9 @@ bool isFaulty(Zone zone, Zones zones) {
 }
 
 void processInput(char input, bool* pause, Zones* zones) {
+	
 	switch (input) {
-		case 'Q': {
-		}
-		case 'q': {
+		case '\r': {
 			exit(EXIT_SUCCESS);
 		} break;
 
@@ -199,23 +203,39 @@ void processInput(char input, bool* pause, Zones* zones) {
 		case 'p': {
 		};
 		case 'P': {
-			if (prevObject == BLOCK_empty) {
+			if (prevObject == BLOCK_empty && panelCount < panelInventory) {
 				grid[cursorPosY][cursorPosX] = BLOCK_panel;
 				prevObject = BLOCK_panel;
+				panelCount++;
 			}
 		} break;
 
 		case 'r': {
 		};
 		case 'R': {
-			if (prevObject == BLOCK_panel) {
+			if (prevObject == BLOCK_panel && panelCount > 0) {
 				prevObject = BLOCK_empty;
+				panelCount--;
 			}
 		} break;
 
-
-		case ' ': {
+		case 'q': {
+		};
+		case 'Q': {
 			*pause = !(*pause);
 		}
+	}
+}
+
+void detectZonePower(Zones* zones) {
+	for (int i = 0; i < zones->size; i++) {
+		/// Woah al henklees zat nafso ?!
+		Zone henklees = zones->items[i];
+		int x = henklees.xPos - 2;
+		int y = henklees.yPos - 2;
+		int w = ZONE_WIDTH + 4;
+		int hamada = ZONE_HEIGHT + 4;
+
+
 	}
 }

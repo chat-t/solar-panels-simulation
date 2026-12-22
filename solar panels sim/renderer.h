@@ -1,23 +1,26 @@
 #ifndef RENDERER_IMPLEMENTATION
 #define RENDERER_IMPLEMENTATION
 
-
-#define BLACK_BG "\033[48;2;0;0;0m"
-#define DARK_GRAY_BG "\033[48;2;45;40;44m"
-#define PANEL_GRAY "\033[38;2;185;187;180m"
-#define RESIDENTIAL_BLUE "\033[38;2;101;195;246m"
-#define HOSPITAL_RED "\033[38;2;255;0;0m"
-#define WHITE_BG "\033[48;2;255;255;255m"
-#define FAKE_TRANSLUCENT "\033[38;2;76;76;76m"
+#define RGB_BG(r,g,b) "\033[48;2;" #r ";" #g ";" #b "m"
+#define RGB_FG(r,g,b) "\033[38;2;" #r ";" #g ";" #b "m"
+#define LIME				RGB_FG(204,255,0)
+#define GREEN				RGB_FG(0,255,0)
+#define GAME_BG				RGB_BG(0,0,0)
+#define DARK_GRAY_BG		RGB_BG(45,44,40)
+#define PANEL_GRAY			RGB_FG(185,187,180)
+#define RESIDENTIAL_BLUE	RGB_FG(101, 195, 246)
+#define HOSPITAL_RED		RGB_FG(255,0,0)
+#define WHITE_BG			RGB_BG(255,255,255)
+#define FAKE_TRANSLUCENT	RGB_FG(76,76,76)
 #define DIMMED "\033[2m"
 #define BLINK "\033[6m"
+#define CLEAR_REMAINING_LINE "\033[K"
 #define RESET_COLOR "\033[0m"
 #define RESET_DIM "\033[22m"
 #define RESET_BLINK "\033[25m"
 #define BG_BYTE_SIZE 20
 
-
-#define EMPTY " "
+#define EMPTY "."
 #define TOP_LEFT "\xE2\x94\x8C"
 #define TOP_RIGHT "\xE2\x94\x90"
 #define BAR "\xE2\x94\x80"

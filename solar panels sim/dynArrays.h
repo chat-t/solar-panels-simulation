@@ -6,6 +6,7 @@
 
 #define DEFINE_ARRAY(T, Name) typedef struct {T* items; size_t size; size_t capacity;}Name;
 
+
 #define ArrayInit(arr, arrSize)do{\
 	(arr)->size = 0;\
 	(arr)->capacity = (arrSize);\
@@ -18,7 +19,7 @@
 		exit(EXIT_FAILURE);\
 	}\
 }while(0)
-
+ 
 #define ArrayPush(arr, item) do{\
 	if ((arr)->capacity > (arr)->size) {\
 		(arr)->size++;\
@@ -77,13 +78,13 @@
 }while(0)
 
 #define ArrayConcat(arr1, arr2) do{ \
-	if ((arr2)->size > (arr1)->capacity ) { \
+	if ((arr2)->size > (arr1)->capacity || ((arr1)->capacity - (arr2)->size < (arr2)->size)) { \
 		void* temp = realloc((arr1)->items, sizeof((arr1)->items[0]) * (arr1)->capacity); \
 		if (!(temp)) { \
 			fprintf(stderr, "couldn't reallocate array for concatenation"); \
 			exit(EXIT_FAILURE); \
 		} \
-		(arr)->items = temp;\
+		(arr1)->items = temp;\
 	} \
 	(arr1)->capacity += (arr2)->size; \
 	for (int i = 0; i < (arr2)->size; i++) { \
@@ -100,6 +101,8 @@
 }while(0)
 
 #define ArrayClear(arr) ((arr)->size = 0)
+
+#define ArraySize(arr, size) (*size = (arr)->size)
 
 #define ArrayReserve(arr, size)do{ \
 	(arr)->capacity = size; \

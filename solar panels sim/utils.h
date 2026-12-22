@@ -8,7 +8,9 @@
 #include<stdbool.h>
 #include<time.h>
 #include<conio.h>
+#include<ctype.h>
 #include<windows.h>
+#include<math.h>
 
 #include "dynArrays.h"
 
@@ -33,6 +35,8 @@ extern char grid[HEIGHT][WIDTH];
 extern int cursorPosX;
 extern int cursorPosY;
 extern char prevObject;
+extern int panelInventory;
+extern int panelCount;
 
 typedef struct {
 	int demand;
@@ -41,6 +45,9 @@ typedef struct {
 	char type;
 	char id[5];
 } Zone;
+DEFINE_ARRAY(int, innerArray)
+DEFINE_ARRAY(innerArray, bigArray)
+
 DEFINE_ARRAY(Zone, Zones)
 
 typedef struct {
@@ -58,6 +65,7 @@ typedef enum {
 	BLOCK_bottomLeft,
 	BLOCK_bottomRight,
 	BLOCK_panel,
+	BLOCK_zone,
 	BLOCK_CURSOR,
 	BLOCK_CLOUD,
 } Blocks;
