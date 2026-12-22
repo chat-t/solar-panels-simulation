@@ -1,6 +1,7 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
+#include "screen.h"
 
 char grid[HEIGHT][WIDTH];
 
@@ -13,6 +14,8 @@ char prevObject = BLOCK_empty;
 int main() {
 	/// Game loop
 	SetConsoleOutputCP(CP_UTF8);
+	makeWindowFit();
+
 	bool Running = false;
 	Zones zones;
 	initGrid(grid);
@@ -40,7 +43,22 @@ int main() {
 	}
 	disableAlternateConsole();
 
+	//printf("Height: %d, Width: %d\n",
+	//	newHeight,newWidth);
+	/// Measuring window height.
+	//while (true) {
+	//	clearScreen();
+	//	if (!GetConsoleScreenBufferInfo(hStdout, &info)) {
+	//		printf("some error idk:\n%d", GetLastError());
+	//	}
+	//	srctWindow = info.srWindow;
+	//	printf("Height: %d\nWidth: %d\n", srctWindow.Bottom - srctWindow.Top + 1, srctWindow.Right - srctWindow.Left + 1);
+	//	Sleep(250);
+	//}
+
+	/// Changing screen size to fit contents.
 
 	waitTillInput();
 
 }
+

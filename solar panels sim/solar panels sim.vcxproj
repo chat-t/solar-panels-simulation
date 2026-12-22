@@ -125,12 +125,14 @@
   <ItemGroup>
     <ClCompile Include="main.c" />
     <ClCompile Include="renderer.c" />
+    <ClCompile Include="screen.c" />
     <ClCompile Include="simulator.c" />
     <ClCompile Include="utils.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dynArrays.h" />
     <ClInclude Include="renderer.h" />
+    <ClInclude Include="screen.h" />
     <ClInclude Include="simulator.h" />
     <ClInclude Include="utils.h" />
   </ItemGroup>
