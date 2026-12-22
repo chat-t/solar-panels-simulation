@@ -122,7 +122,7 @@ void processInput(char input, bool* pause, Zones* zones) {
 	
 	switch (input) {
 		case '\r': {
-			exit(EXIT_SUCCESS);
+			*pause = true;
 		} break;
 
 		case 'l': {
@@ -222,7 +222,11 @@ void processInput(char input, bool* pause, Zones* zones) {
 		case 'q': {
 		};
 		case 'Q': {
-			*pause = !(*pause);
+			(*pause) = !(*pause);
+		}
+
+		case '\033': {
+			exit(EXIT_SUCCESS);
 		}
 	}
 }

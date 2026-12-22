@@ -13,7 +13,7 @@ char prevObject = BLOCK_empty;
 int main() {
 	/// Game loop
 	SetConsoleOutputCP(CP_UTF8);
-	bool Running = true;
+	bool Running = false;
 	Zones zones;
 	initGrid(grid);
 	initZones(&zones);
@@ -21,6 +21,7 @@ int main() {
 	hideCursor();
 	enableAlternateConsole();
 	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
+	printGrid(grid);
 	while (true) {
 		if (Running) {
 			/*printf("Panels : %d / %d\n", panelCount, panelInventory);
@@ -30,7 +31,7 @@ int main() {
 			resetCursor();
 			printGrid(grid);
 			/// Detect power entering a zone
-			detectZonePower(&zones);
+			detectZonePower(&zones); 
 			Sleep(250);
 		}
 		if (_kbhit()) {
@@ -38,6 +39,8 @@ int main() {
 		}
 	}
 	disableAlternateConsole();
+
+
 	waitTillInput();
 
 }
