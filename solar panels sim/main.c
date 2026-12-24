@@ -1,7 +1,7 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
-#include "screen.h"
+#include "Clouds.h"
 
 int cursorPosX = 0;
 int cursorPosY = 0;
@@ -9,6 +9,9 @@ int panelInventory = 0;
 int panelCount = 0;
 char prevObject = BLOCK_empty;
 char grid[HEIGHT][WIDTH];
+
+Cloud Clouds[Max_Cloud_Number];
+int aggressionlevel = 2;
 
 int main() {
 	/// Game loop
@@ -24,23 +27,20 @@ int main() {
 	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
 	enableAlternateConsole();
 	printGrid(grid);
+	Apply_Aggression(1);
 	while (true) {
 		if (Running) {
 			resetCursor();
-			printf("Panels: %d/%d",
-				panelCount, panelInventory);
-			CLEAR_REMAINING_LINE();
-			printf("\n");
-			printf("Zone: %d, %s",
-				zones.items[0].totalReceivedPower, zones.items[0].id);
-			CLEAR_REMAINING_LINE();
-			printf("\n");
+			printf("Panels: %d/%d\n", panelCount, panelInventory);
+
 			printGrid(grid);
 			Sleep(250);
 		}
 		if (_kbhit()) {
 			processInput(_getch(), &Running, &zones, &panels);
 		}
+		Apply_Aggression(0);
+			drawClouds();
 	}
 	disableAlternateConsole();	
 	waitTillInput();

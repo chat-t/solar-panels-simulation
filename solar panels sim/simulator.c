@@ -1,5 +1,6 @@
 #include "utils.h"
 #include "simulator.h"
+#include "Clouds.h"
 
 
 void initGrid(char grid[HEIGHT][WIDTH]) {
@@ -145,6 +146,11 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 		case '\r': {
 			*pause = true;
 		} break;
+
+		case '+': 
+		case '-': 
+			aggressioncontrol(input);
+		 break;
 
 		case 'l': {
 		};
