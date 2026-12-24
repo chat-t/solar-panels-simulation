@@ -11,6 +11,7 @@ char prevObject = BLOCK_empty;
 char grid[HEIGHT][WIDTH];
 
 Cloud Clouds[Max_Cloud_Number];
+int Cloud_Grid[HEIGHT][WIDTH];
 int aggressionlevel = 2;
 
 int main() {
@@ -32,16 +33,16 @@ int main() {
 		if (Running) {
 			resetCursor();
 			printf("Panels: %d/%d\n", panelCount, panelInventory);
-
+			Cloud_Grid_Built();
 			printGrid(grid);
 			Sleep(250);
 		}
 		if (_kbhit()) {
 			processInput(_getch(), &Running, &zones, &panels);
 		}
-		Apply_Aggression(0);
-			drawClouds();
+		MoveClouds();
 	}
+		Apply_Aggression(0);
 	disableAlternateConsole();	
 	waitTillInput();
 }

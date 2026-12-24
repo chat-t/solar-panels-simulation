@@ -1,4 +1,5 @@
 #include "utils.h"
+#include "Clouds.h"
 #include "renderer.h"
 
 void printGrid(char grid[HEIGHT][WIDTH]) {
@@ -13,7 +14,10 @@ void printGrid(char grid[HEIGHT][WIDTH]) {
 						offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN CLOUD RESET_COLOR);
 				}break;
 				case BLOCK_empty: {
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG DIMMED EMPTY RESET_COLOR);
+					if (Cloud_Grid[y][x] == 1)
+						offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG CYAN CLOUD RESET_COLOR);
+					else
+						offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG DIMMED EMPTY RESET_COLOR);
 				}break;
 
 				case BLOCK_zone: {
@@ -76,7 +80,10 @@ void printGrid(char grid[HEIGHT][WIDTH]) {
 
 				case BLOCK_panel: {
 
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG PANEL_GRAY PANEL RESET_COLOR);
+					if (Cloud_Grid[y][x] == 1) 
+						offset += sprintf_s(buf + offset, BUF_SIZE - offset, "\033[46m" PANEL_GRAY PANEL RESET_COLOR);
+					else 
+						offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG PANEL_GRAY PANEL RESET_COLOR);
 				} break;
 
 				case BLOCK_CURSOR: {

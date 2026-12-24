@@ -95,36 +95,24 @@ void MoveClouds()
 	}
 }
 
-void Cloud_Grid_Built()
+void Cloud_Grid_Built(void)// Used AI in this function (Mohamed)
 {
-	for (int i = 0;i < HEIGHT;i++)
-		for (int j = 0;j < WIDTH;j++)
+	for (int i = 0; i < HEIGHT; i++)
+		for (int j = 0; j < WIDTH; j++)
 			Cloud_Grid[i][j] = 0;
 
-	for (int k = 0;k < Cloud_Number(aggressionlevel);k++)
+	for (int k = 0; k < Cloud_Number(aggressionlevel); k++)
 	{
+		if (!Clouds[k].active) continue;
 
-		for (int i = Clouds[k].y;i < Clouds[k].y + Clouds[k].hight;i++)
-			for (int j = Clouds[k].x;j < Clouds[k].x + Clouds[k].width;j++)
+		for (int i = Clouds[k].y; i < Clouds[k].y + Clouds[k].hight; i++)
+		{
+			for (int j = Clouds[k].x; j < Clouds[k].x + Clouds[k].width; j++)
 			{
-				if (i > 0 && i < HEIGHT && j>0 && j < WIDTH)
-					grid[i][j] = 1;
+				if (i >= 0 && i < HEIGHT && j >= 0 && j < WIDTH)
+					Cloud_Grid[i][j] = 1;
 			}
-	}
-
-}
-
-void drawClouds()
-{
-	for (int k = 0;k < Cloud_Number(aggressionlevel);k++)
-	{
-
-		for(int i=Clouds[k].y;i<Clouds[k].y + Clouds[k].hight;i++)
-			for (int j = Clouds[k].x;j < Clouds[k].x + Clouds[k].width;j++)
-			{
-				if (i > 0 && i < HEIGHT && j>0 && j < WIDTH)
-					grid[i][j] = BLOCK_CLOUD;
-			}
+		}
 	}
 }
 
