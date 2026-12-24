@@ -3,13 +3,12 @@
 #include "renderer.h"
 #include "screen.h"
 
-char grid[HEIGHT][WIDTH];
-
 int cursorPosX = 0;
 int cursorPosY = 0;
 int panelInventory = 0;
 int panelCount = 0;
 char prevObject = BLOCK_empty;
+char grid[HEIGHT][WIDTH];
 
 int main() {
 	/// Game loop

@@ -5,6 +5,8 @@
 #define RGB_FG(r,g,b) "\033[38;2;" #r ";" #g ";" #b "m"
 #define LIME				RGB_FG(255, 254, 215)
 #define GREEN				RGB_FG(0,255,0)
+#define CYAN				RGB_FG(0,255,255)
+#define CYANBG				RGB_BG(0,255,255)
 #define GAME_BG				RGB_BG(0,0,0)
 #define DARK_GRAY_BG		RGB_BG(45,44,40)
 #define PANEL_GRAY			RGB_FG(185,187,180)
@@ -28,6 +30,7 @@
 #define BOTTOM_LEFT "\xE2\x94\x94"
 #define BOTTOM_RIGHT "\xE2\x94\x98"
 #define PANEL "#"
+#define CLOUD "~"
 #define CURSOR "\xE2\x96\x88"
 #define GLYPH_SIZE 4
 

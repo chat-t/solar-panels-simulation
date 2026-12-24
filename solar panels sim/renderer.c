@@ -9,6 +9,9 @@ void printGrid(char grid[HEIGHT][WIDTH]) {
 		for (int x = 0; x < WIDTH; x++) {
 			prevOffset = offset;
 			switch (grid[y][x]) {
+				case BLOCK_CLOUD: {
+						offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN CLOUD RESET_COLOR);
+				}break;
 				case BLOCK_empty: {
 					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG DIMMED EMPTY RESET_COLOR);
 				}break;

@@ -17,7 +17,7 @@ void waitTillInput() {
 
 void panelAtPos(int x, int y,Panel* panel ,Panels* panels) {
 	for (int i = 0; i < panels->size; i++) {
-		Panel tempPanel = panels->items[i];
+		tempPanel = panels->items[i];
 		if (tempPanel.x == x && tempPanel.y == y) {
 			*panel = tempPanel;
 			return;

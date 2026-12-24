@@ -19,6 +19,7 @@
 
 #define HEIGHT 40
 #define WIDTH 72
+#define Max_Cloud_Number 11
 
 #define ZONE_HEIGHT 7
 #define ZONE_WIDTH 9
