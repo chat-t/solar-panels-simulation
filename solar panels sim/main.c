@@ -14,50 +14,29 @@ char prevObject = BLOCK_empty;
 int main() {
 	/// Game loop
 	SetConsoleOutputCP(CP_UTF8);
-	makeWindowFit();
-
 	bool Running = false;
 	Zones zones;
+	Panels panels;
 	initGrid(grid);
 	initZones(&zones);
 	int totalDemand = calculateTotalDemand(&zones);
 	hideCursor();
-	enableAlternateConsole();
 	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
+	enableAlternateConsole();
 	printGrid(grid);
 	while (true) {
+		resetCursor();
+		printf("Panels: %d/%d\n", panelCount, panelInventory);
+		printGrid(grid);
+
 		if (Running) {
-			/*printf("Panels : %d / %d\n", panelCount, panelInventory);
-			gotoxy(19, 1);
-			printf(CLEAR_REMAINING_LINE);
-			gotoxy(1, 2);*/
-			resetCursor();
-			printGrid(grid);
-			/// Detect power entering a zone
-			detectZonePower(&zones); 
 			Sleep(250);
 		}
 		if (_kbhit()) {
-			processInput(_getch(), &Running, &zones);
+			processInput(_getch(), &Running, &zones, &panels);
 		}
 	}
-	disableAlternateConsole();
-
-	//printf("Height: %d, Width: %d\n",
-	//	newHeight,newWidth);
-	/// Measuring window height.
-	//while (true) {
-	//	clearScreen();
-	//	if (!GetConsoleScreenBufferInfo(hStdout, &info)) {
-	//		printf("some error idk:\n%d", GetLastError());
-	//	}
-	//	srctWindow = info.srWindow;
-	//	printf("Height: %d\nWidth: %d\n", srctWindow.Bottom - srctWindow.Top + 1, srctWindow.Right - srctWindow.Left + 1);
-	//	Sleep(250);
-	//}
-
-	/// Changing screen size to fit contents.
-
+	disableAlternateConsole();	
 	waitTillInput();
 
 }

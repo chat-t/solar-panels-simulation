@@ -3,7 +3,7 @@
 
 #define RGB_BG(r,g,b) "\033[48;2;" #r ";" #g ";" #b "m"
 #define RGB_FG(r,g,b) "\033[38;2;" #r ";" #g ";" #b "m"
-#define LIME				RGB_FG(204,255,0)
+#define LIME				RGB_FG(255, 254, 215)
 #define GREEN				RGB_FG(0,255,0)
 #define GAME_BG				RGB_BG(0,0,0)
 #define DARK_GRAY_BG		RGB_BG(45,44,40)
@@ -14,7 +14,7 @@
 #define FAKE_TRANSLUCENT	RGB_FG(76,76,76)
 #define DIMMED "\033[2m"
 #define BLINK "\033[6m"
-#define CLEAR_REMAINING_LINE "\033[K"
+#define CLEAR_REMAINING_LINE() printf("\033[K");
 #define RESET_COLOR "\033[0m"
 #define RESET_DIM "\033[22m"
 #define RESET_BLINK "\033[25m"

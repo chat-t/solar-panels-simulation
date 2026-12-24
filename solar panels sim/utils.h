@@ -1,6 +1,8 @@
 #ifndef UTILS_DEF
 #define UTILS_DEF
 #define DYNAMIC_ARRAYS_IMPLEMENTATION
+#define _CRT_SECURE_NO_WARNINGS
+
 
 #include<stdio.h>
 #include<stdlib.h>
@@ -9,6 +11,7 @@
 #include<time.h>
 #include<conio.h>
 #include<ctype.h>
+#include<wchar.h>
 #include<windows.h>
 #include<math.h>
 
@@ -42,29 +45,42 @@ typedef struct {
 	int demand;
 	int xPos;
 	int yPos;
+	int totalReceivedPower;
 	char type;
 	char id[5];
 } Zone;
-DEFINE_ARRAY(int, innerArray)
-DEFINE_ARRAY(innerArray, bigArray)
-
 DEFINE_ARRAY(Zone, Zones)
 
 typedef struct {
+	int x;
+	int y;
 	float dustLevel;
 	int nominalOutput;
 	char panelCategory;
+	char nearestZoneid;
 } Panel;
+DEFINE_ARRAY(Panel, Panels)
+
 
 typedef enum {
 	BLOCK_empty,
-	BLOCK_topLeft,
-	BLOCK_topRight,
-	BLOCK_bar,
-	BLOCK_wall,
-	BLOCK_bottomLeft,
-	BLOCK_bottomRight,
+	BLOCK_topLeft_outage,
+	BLOCK_topRight_outage,
+	BLOCK_bar_outage,
+	BLOCK_wall_outage,
+	BLOCK_bottomLeft_outage,
+	BLOCK_bottomRight_outage,
+	BLOCK_topLeft_full,
+	BLOCK_topRight_full,
+	BLOCK_bar_full,
+	BLOCK_wall_full,
+	BLOCK_bottomLeft_full,
+	BLOCK_bottomRight_full,
 	BLOCK_panel,
+	BLOCK_panel_Dusty,
+	BLOCK_panel_hDusty,
+	BLOCK_panel_vDusty,
+	BLOCK_panel_FAILED,
 	BLOCK_zone,
 	BLOCK_CURSOR,
 	BLOCK_CLOUD,
@@ -74,5 +90,6 @@ const char* intToStr(int num);
 void waitTillInput();
 void DevMsg(char* msg);
 void print(char* msg);
+Panel panelAtPos(int x, int y, Panels* panels);
 
 #endif

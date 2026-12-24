@@ -76,17 +76,17 @@ void insertZone(char grid[HEIGHT][WIDTH], Zone zone) {
 	int y = zone.yPos;
 	int w = ZONE_WIDTH;
 	int h = ZONE_HEIGHT;
-	grid[y][x] = BLOCK_topLeft;
-	grid[y][x + w - 1] = BLOCK_topRight;
-	grid[y + h - 1][x] = BLOCK_bottomLeft;
-	grid[y + h - 1][x + w - 1] = BLOCK_bottomRight;
+	grid[y][x] = BLOCK_topLeft_outage;
+	grid[y][x + w - 1] = BLOCK_topRight_outage;
+	grid[y + h - 1][x] = BLOCK_bottomLeft_outage;
+	grid[y + h - 1][x + w - 1] = BLOCK_bottomRight_outage;
 	for (int i = x + 1; i < zone.xPos + w - 1; i++) {
-		grid[y][i] = BLOCK_bar;
-		grid[y + h - 1][i] = BLOCK_bar;
+		grid[y][i] = BLOCK_bar_outage;
+		grid[y + h - 1][i] = BLOCK_bar_outage;
 	}
 	for (int i = y + 1; i < zone.yPos + h - 1; i++) {
-		grid[i][x] = BLOCK_wall;
-		grid[i][x + w - 1] = BLOCK_wall;
+		grid[i][x] = BLOCK_wall_outage;
+		grid[i][x + w - 1] = BLOCK_wall_outage;
 	}
 	for (int i = y + 1; i < zone.yPos + w - 3; i++) {
 		for (int j = x + 1; j < zone.xPos + h + 1; j++) {
@@ -118,7 +118,7 @@ bool isFaulty(Zone zone, Zones zones) {
 	return false;
 }
 
-void processInput(char input, bool* pause, Zones* zones) {
+void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 	
 	switch (input) {
 		case '\r': {
@@ -206,7 +206,11 @@ void processInput(char input, bool* pause, Zones* zones) {
 			if (prevObject == BLOCK_empty && panelCount < panelInventory) {
 				grid[cursorPosY][cursorPosX] = BLOCK_panel;
 				prevObject = BLOCK_panel;
-				panelCount++;
+				Panel tempPanel;
+				tempPanel.x = cursorPosX;
+				tempPanel.y = cursorPosY;
+				detectZonePower(zones, panels);
+				ArrayPush(panels, tempPanel);
 			}
 		} break;
 
@@ -231,15 +235,28 @@ void processInput(char input, bool* pause, Zones* zones) {
 	}
 }
 
-void detectZonePower(Zones* zones) {
+void detectZonePower(Zones* zones, Panels* panels) {
 	for (int i = 0; i < zones->size; i++) {
-		/// Woah al henklees zat nafso ?!
-		Zone henklees = zones->items[i];
-		int x = henklees.xPos - 2;
-		int y = henklees.yPos - 2;
+		Zone tempZone = zones->items[i];
+		int x = tempZone.xPos - 2;
+		int y = tempZone.yPos - 2;
 		int w = ZONE_WIDTH + 4;
-		int hamada = ZONE_HEIGHT + 4;
+		int h = ZONE_HEIGHT + 4;
+		int sum = 0;
 
-
+		for (int j = y; j < y + h; j++) {
+			for (int k = x; x < x + w; k++) {
+				if (grid[j][k] == BLOCK_panel) {
+					Panel targetPanel = panelAtPos(k, j, panels);
+					if (sizeof(targetPanel) == 20 && 
+						()
+						) // Checking if returned object is a Panel
+						sum += targetPanel.nominalOutput;
+					else if (sizeof(targetPanel) == 20 && (y = tempZone.yPos - 2)) 
+						sum += targetPanel.nominalOutput / 2;
+				}
+			}
+		}
+		zones->items[i].totalReceivedPower = sum;
 	}
 }

@@ -17,35 +17,59 @@ void printGrid(char grid[HEIGHT][WIDTH]) {
 					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG " " RESET_COLOR);
 				} break;
 
-				case BLOCK_topLeft: {
+				case BLOCK_topLeft_outage: {
 
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG TOP_LEFT RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG LIME TOP_LEFT RESET_COLOR);
 				} break;
 
-				case BLOCK_topRight: {
+				case BLOCK_topRight_outage: {
 
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG TOP_RIGHT RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG LIME TOP_RIGHT RESET_COLOR);
 				} break;
 
-				case BLOCK_bar: {
+				case BLOCK_bar_outage: {
 
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG BAR RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG LIME BAR RESET_COLOR);
 				} break;
 
-				case BLOCK_wall: {
-
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG WALL RESET_COLOR);
+				case BLOCK_wall_outage: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG LIME WALL RESET_COLOR);
 				} break;
 
-				case BLOCK_bottomLeft: {
-
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG BOTTOM_LEFT RESET_COLOR);
+				case BLOCK_bottomLeft_outage: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG LIME BOTTOM_LEFT RESET_COLOR);
 				} break;
 
-				case BLOCK_bottomRight: {
-
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG BOTTOM_RIGHT RESET_COLOR);
+				case BLOCK_bottomRight_outage: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG LIME BOTTOM_RIGHT RESET_COLOR);
 				} break;
+				case BLOCK_topLeft_full: {
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN TOP_LEFT RESET_COLOR);
+				} break;
+
+				case BLOCK_topRight_full: {
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN TOP_RIGHT RESET_COLOR);
+				} break;
+
+				case BLOCK_bar_full: {
+
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN BAR RESET_COLOR);
+				} break;
+
+				case BLOCK_wall_full: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN WALL RESET_COLOR);
+				} break;
+
+				case BLOCK_bottomLeft_full: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN BOTTOM_LEFT RESET_COLOR);
+				} break;
+
+				case BLOCK_bottomRight_full: {
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN BOTTOM_RIGHT RESET_COLOR);
+				} break;
+
 
 				case BLOCK_panel: {
 
