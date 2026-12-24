@@ -130,7 +130,6 @@
     <ClCompile Include="utils.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Clouds.h" />
     <ClInclude Include="dynArrays.h" />
     <ClInclude Include="renderer.h" />
     <ClInclude Include="simulator.h" />

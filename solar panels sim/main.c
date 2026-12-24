@@ -1,7 +1,7 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
-#include "Clouds.h"
+#include "screen.h"
 
 int cursorPosX = 0;
 int cursorPosY = 0;
@@ -28,7 +28,6 @@ int main() {
 	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
 	enableAlternateConsole();
 	printGrid(grid);
-	Apply_Aggression(1);
 	while (true) {
 		if (Running) {
 			resetCursor();
