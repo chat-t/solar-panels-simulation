@@ -17,6 +17,7 @@ int main() {
 	bool Running = false;
 	Zones zones;
 	Panels panels;
+	ArrayInit(&panels, 0);
 	initGrid(grid);
 	initZones(&zones);
 	int totalDemand = calculateTotalDemand(&zones);
@@ -25,11 +26,10 @@ int main() {
 	enableAlternateConsole();
 	printGrid(grid);
 	while (true) {
-		resetCursor();
-		printf("Panels: %d/%d\n", panelCount, panelInventory);
-		printGrid(grid);
-
 		if (Running) {
+			resetCursor();
+			printf("Panels: %d/%d\n", panelCount, panelInventory);
+			printGrid(grid);
 			Sleep(250);
 		}
 		if (_kbhit()) {
@@ -38,6 +38,5 @@ int main() {
 	}
 	disableAlternateConsole();	
 	waitTillInput();
-
 }
 

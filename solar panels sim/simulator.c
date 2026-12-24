@@ -209,8 +209,8 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 				Panel tempPanel;
 				tempPanel.x = cursorPosX;
 				tempPanel.y = cursorPosY;
-				detectZonePower(zones, panels);
 				ArrayPush(panels, tempPanel);
+				detectZonePower(zones, panels);
 			}
 		} break;
 
@@ -245,11 +245,12 @@ void detectZonePower(Zones* zones, Panels* panels) {
 		int sum = 0;
 
 		for (int j = y; j < y + h; j++) {
-			for (int k = x; x < x + w; k++) {
+			for (int k = x; k < x + w; k++) {
 				if (grid[j][k] == BLOCK_panel) {
-					Panel targetPanel = panelAtPos(k, j, panels);
-					if (sizeof(targetPanel) == 20 && 
-						()
+					Panel targetPanel;
+					panelAtPos(k, j, &targetPanel, panels);
+					if (sizeof(targetPanel) == 20 
+						//()
 						) // Checking if returned object is a Panel
 						sum += targetPanel.nominalOutput;
 					else if (sizeof(targetPanel) == 20 && (y = tempZone.yPos - 2)) 

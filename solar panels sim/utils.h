@@ -90,6 +90,6 @@ const char* intToStr(int num);
 void waitTillInput();
 void DevMsg(char* msg);
 void print(char* msg);
-Panel panelAtPos(int x, int y, Panels* panels);
+void panelAtPos(int x, int y,Panel* panel ,Panels* panels);
 
 #endif
