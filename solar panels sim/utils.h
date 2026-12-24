@@ -19,6 +19,8 @@
 
 #define HEIGHT 40
 #define WIDTH 72
+#define OUTAGE 1011
+#define FULL 1012
 #define Max_Cloud_Number 11
 
 #define ZONE_HEIGHT 7
@@ -82,6 +84,7 @@ typedef enum {
 	BLOCK_panel_hDusty,
 	BLOCK_panel_vDusty,
 	BLOCK_panel_FAILED,
+	BLOCK_panel_covered,
 	BLOCK_zone,
 	BLOCK_CURSOR,
 	BLOCK_CLOUD,
@@ -91,6 +94,6 @@ const char* intToStr(int num);
 void waitTillInput();
 void DevMsg(char* msg);
 void print(char* msg);
-void panelAtPos(int x, int y,Panel* panel ,Panels* panels);
+int panelAtPos(int x, int y,Panel* panel ,Panels* panels);
 
 #endif

@@ -16,7 +16,7 @@ int main() {
 	bool Running = false;
 	Zones zones;
 	Panels panels;
-	ArrayInit(&panels, 0);
+	initPanels(&panels);
 	initGrid(grid);
 	initZones(&zones);
 	int totalDemand = calculateTotalDemand(&zones);
@@ -27,7 +27,14 @@ int main() {
 	while (true) {
 		if (Running) {
 			resetCursor();
-			printf("Panels: %d/%d\n", panelCount, panelInventory);
+			printf("Panels: %d/%d",
+				panelCount, panelInventory);
+			CLEAR_REMAINING_LINE();
+			printf("\n");
+			printf("Zone: %d, %s",
+				zones.items[0].totalReceivedPower, zones.items[0].id);
+			CLEAR_REMAINING_LINE();
+			printf("\n");
 			printGrid(grid);
 			Sleep(250);
 		}

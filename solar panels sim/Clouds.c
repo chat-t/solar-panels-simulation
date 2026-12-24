@@ -2,7 +2,6 @@
 #include "simulator.h"
 #include "renderer.h"
 
-
 typedef struct {
 	int width;
 	int hight;

@@ -15,14 +15,17 @@ void waitTillInput() {
 	char ch = _getch();
 }
 
-void panelAtPos(int x, int y,Panel* panel ,Panels* panels) {
+int panelAtPos(int x, int y, Panel* panel, Panels* panels) {
+	Panel tempPanel;
+	tempPanel.nominalOutput = 0;
 	for (int i = 0; i < panels->size; i++) {
 		tempPanel = panels->items[i];
 		if (tempPanel.x == x && tempPanel.y == y) {
 			*panel = tempPanel;
-			return;
+			return i;
 		}
 	}
+	return -1;
 }
 
 void DevMsg(char* msg) {
