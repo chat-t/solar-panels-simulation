@@ -1,7 +1,8 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
-
+#include "Clouds.h"
+int Cloud_Grid[HEIGHT][WIDTH];
 typedef struct {
 	int width;
 	int hight;
@@ -53,6 +54,12 @@ void CloudInit(Cloud*cloud,int aggressionlevel,bool scatter_clouds)
 	cloud->active = true;
 }
 
+
+
+void Apply_Aggression(bool firstframe)
+{
+}
+
 void drawClouds()
 {
 	for (int k = 0;k < Cloud_Number;k++)
@@ -67,7 +74,7 @@ void drawClouds()
 }
 
 int aggressionlevel = 2;
-void aggressioncontrol(char input, bool firstframe)
+void aggressioncontrol(char input)
 {
 	switch (input)
 	{
@@ -104,8 +111,9 @@ void aggressioncontrol(char input, bool firstframe)
 		if (Clouds[i].x == WIDTH)
 			Clouds[i].x = -(Clouds[i].width);
 	}
+}
 
-void Cloud_Grid_Built(void)// Used AI in this function (Mohamed)
+void Cloud_Grid_Built()
 {
 	for (int i = 0; i < HEIGHT; i++)
 		for (int j = 0; j < WIDTH; j++)
@@ -125,6 +133,7 @@ void Cloud_Grid_Built(void)// Used AI in this function (Mohamed)
 		}
 	}
 }
+
 
 
 
