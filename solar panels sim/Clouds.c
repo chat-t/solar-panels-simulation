@@ -1,14 +1,8 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
+#include "Clouds.h"
 
-typedef struct {
-	int width;
-	int hight;
-	int x;
-	int y;
-	bool active;
-} Cloud;
 
 int RandRange(int min, int max)
 {
@@ -16,32 +10,32 @@ int RandRange(int min, int max)
 }
 int Cloud_Number(int aggressionlevel)
 {
-	return(aggressionlevel+6);
+	return(aggressionlevel + 6);
 }
 int minwidth(int aggressionlevel)
 {
-	return((aggressionlevel*2)+6);
+	return((aggressionlevel * 2) + 6);
 }
 int maxwidth(int aggressionlevel)
 {
-	return((aggressionlevel*4)+10);
+	return((aggressionlevel * 4) + 10);
 }
 int minheight(int aggressionlevel)
 {
-	return(aggressionlevel+ 1);
+	return(aggressionlevel + 1);
 }
 int maxheight(int aggressionlevel)
 {
-	return((aggressionlevel*2)+2);
+	return((aggressionlevel * 2) + 2);
 }
 
 Cloud Clouds[Max_Cloud_Number];
 
-void CloudInit(Cloud*cloud,int aggressionlevel,bool scatter_clouds)
+void CloudInit(Cloud* cloud, int aggressionlevel, bool scatter_clouds)
 {
 	cloud->width = RandRange(minwidth(aggressionlevel), maxwidth(aggressionlevel));
 	cloud->hight = RandRange(minheight(aggressionlevel), maxheight(aggressionlevel));
-	cloud->y = RandRange(0, HEIGHT - 1 - (cloud->hight));
+	cloud->y = RandRange(0, HEIGHT - (cloud->hight));
 	if (scatter_clouds)
 	{
 		cloud->x = RandRange(-(cloud->width), WIDTH - 1);
@@ -53,21 +47,8 @@ void CloudInit(Cloud*cloud,int aggressionlevel,bool scatter_clouds)
 	cloud->active = true;
 }
 
-void drawClouds()
-{
-	for (int k = 0;k < Cloud_Number;k++)
-	{
 
-		for(int i=Clouds[k].y;i<Clouds[k].y + Clouds[k].hight;i++)
-			for (int j = Clouds[k].x;i < Clouds[k].x + Clouds[k].width;j++)
-			{
-				grid[i][j] = BLOCK_CLOUD;
-			}
-	}
-}
-
-int aggressionlevel = 2;
-void aggressioncontrol(char input, bool firstframe)
+void aggressioncontrol(char input)
 {
 	switch (input)
 	{
@@ -80,30 +61,39 @@ void aggressioncontrol(char input, bool firstframe)
 			aggressionlevel -= 1;
 		break;
 	}
-
-	for (int i = 0;i < Max_Cloud_Number;i++)
+}
+void Apply_Aggression(bool firstframe)
+{
+	for (int i = 0; i < Max_Cloud_Number; i++)
 	{
 		if (i < Cloud_Number(aggressionlevel))
 		{
-			if (firstframe = 1 || Clouds[i].active == false)
+			if (firstframe == 1 || Clouds[i].active == false)
 			{
 				CloudInit(&Clouds[i], aggressionlevel, firstframe);
 			}
 			else
 			{
-				Clouds[i].hight = RandRange(minwidth(aggressionlevel), maxwidth(aggressionlevel));
-				Clouds[i].width = RandRange(minheight(aggressionlevel), maxheight(aggressionlevel));
+				Clouds[i].width = RandRange(minwidth(aggressionlevel), maxwidth(aggressionlevel));
+				Clouds[i].hight = RandRange(minheight(aggressionlevel), maxheight(aggressionlevel));
 			}
 		}
 		else
 			Clouds[i].active = false;
 	}
-	for (int i = 0;i < Cloud_Number(aggressionlevel);i++)
+}
+void MoveClouds()
+{
+	for (int i = 0; i < Max_Cloud_Number; i++)
 	{
+		if (Clouds[i].active != 1)
+			continue;
+
 		Clouds[i].x += 1;
-		if (Clouds[i].x == WIDTH)
-			Clouds[i].x = -(Clouds[i].width);
+		if (Clouds[i].x >= WIDTH)
+			CloudInit(&Clouds[i], aggressionlevel, false);
 	}
+}
 
 void Cloud_Grid_Built(void)// Used AI in this function (Mohamed)
 {
@@ -125,7 +115,3 @@ void Cloud_Grid_Built(void)// Used AI in this function (Mohamed)
 		}
 	}
 }
-
-
-
-

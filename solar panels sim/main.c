@@ -1,7 +1,7 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
-#include "screen.h"
+#include "Clouds.h"
 
 int cursorPosX = 0;
 int cursorPosY = 0;
@@ -13,6 +13,7 @@ char grid[HEIGHT][WIDTH];
 Cloud Clouds[Max_Cloud_Number];
 int Cloud_Grid[HEIGHT][WIDTH];
 int aggressionlevel = 2;
+
 
 int main() {
 	/// Game loop
