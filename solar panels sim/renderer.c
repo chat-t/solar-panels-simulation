@@ -81,7 +81,7 @@ void printGrid(char grid[HEIGHT][WIDTH]) {
 				case BLOCK_panel: {
 
 					if (Cloud_Grid[y][x] == 1) 
-						offset += sprintf_s(buf + offset, BUF_SIZE - offset, "\033[46m" PANEL_GRAY PANEL RESET_COLOR);
+						offset += sprintf_s(buf + offset, BUF_SIZE - offset, "\033[46m" GREEN PANEL RESET_COLOR);
 					else 
 						offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG PANEL_GRAY PANEL RESET_COLOR);
 				} break;

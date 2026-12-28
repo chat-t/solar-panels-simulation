@@ -18,8 +18,8 @@ void waitTillInput() {
 int panelAtPos(int x, int y, Panel* panel, Panels* panels) {
 	Panel tempPanel;
 	tempPanel.nominalOutput = 0;
-	for (int i = 0; i < panels->size; i++) {
-		tempPanel = panels->items[i];
+	for (int i = 0; i < panels->totalPanelCount; i++) {
+		tempPanel = panels->panelArray[i];
 		if (tempPanel.x == x && tempPanel.y == y) {
 			*panel = tempPanel;
 			return i;
@@ -28,10 +28,25 @@ int panelAtPos(int x, int y, Panel* panel, Panels* panels) {
 	return -1;
 }
 
-void DevMsg(char* msg) {
+void DevMsg(int type, char* fmt, ...) {
 
 }
 
-void print(char* msg) {
+void clearPrint(int clearAt) {
+	for (int i = clearAt; i <= 45; i++) {
+		gotoxy(73, i); 
+		printf(CLEAR_REMAINING_LINE);
+	}
+}
 
+void print(bool side, int row, char* fmt, ...) {
+	if (side) gotoxy(77, row);
+	char msg[MSG_SIZE];
+	va_list vlist;
+	va_start(vlist, fmt);
+	vsnprintf(msg, MSG_SIZE, fmt, vlist);
+	va_end(vlist);
+	strcat(msg, CLEAR_REMAINING_LINE);
+	printf(msg);
+	printf("\n");
 }
