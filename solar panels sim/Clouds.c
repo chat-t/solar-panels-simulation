@@ -42,7 +42,7 @@ void CloudInit(Cloud*cloud,int aggressionlevel,bool scatter_clouds)
 {
 	cloud->width = RandRange(minwidth(aggressionlevel), maxwidth(aggressionlevel));
 	cloud->hight = RandRange(minheight(aggressionlevel), maxheight(aggressionlevel));
-	cloud->y = RandRange(0, HEIGHT - 1 - (cloud->hight));
+	cloud->y = RandRange(0, HEIGHT - (cloud->hight));
 	if (scatter_clouds)
 	{
 		cloud->x = RandRange(-(cloud->width), WIDTH - 1);
@@ -87,25 +87,30 @@ void aggressioncontrol(char input)
 			aggressionlevel -= 1;
 		break;
 	}
-
+}
+void Apply_Aggression(bool firstframe)
+{
 	for (int i = 0;i < Max_Cloud_Number;i++)
 	{
 		if (i < Cloud_Number(aggressionlevel))
 		{
-			if (firstframe = 1 || Clouds[i].active == false)
+			if (firstframe == 1 || Clouds[i].active == false)
 			{
 				CloudInit(&Clouds[i], aggressionlevel, firstframe);
 			}
 			else
 			{
-				Clouds[i].hight = RandRange(minwidth(aggressionlevel), maxwidth(aggressionlevel));
-				Clouds[i].width = RandRange(minheight(aggressionlevel), maxheight(aggressionlevel));
+				Clouds[i].width = RandRange(minwidth(aggressionlevel), maxwidth(aggressionlevel));
+				Clouds[i].hight = RandRange(minheight(aggressionlevel), maxheight(aggressionlevel));
 			}
 		}
 		else
 			Clouds[i].active = false;
 	}
-	for (int i = 0;i < Cloud_Number(aggressionlevel);i++)
+}
+void MoveClouds()
+{
+	for (int i = 0; i < Max_Cloud_Number; i++)
 	{
 		Clouds[i].x += 1;
 		if (Clouds[i].x == WIDTH)

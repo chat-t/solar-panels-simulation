@@ -1,7 +1,6 @@
 #include "utils.h"
 #include "simulator.h"
 #include "renderer.h"
-#include "screen.h"
 #include "Clouds.h"
 
 int cursorPosX = 0;
@@ -28,17 +27,20 @@ int main() {
 	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
 	enableAlternateConsole();
 	printGrid(grid);
+	Apply_Aggression(1);
 	while (true) {
 		if (Running) {
 			resetCursor();
 			printf("Panels: %d/%d\n", panelCount, panelInventory);
-			Cloud_Grid_Built();
+
 			printGrid(grid);
 			Sleep(250);
 		}
 		if (_kbhit()) {
 			processInput(_getch(), &Running, &zones, &panels);
 		}
+		
+		DrawClouds();
 		MoveClouds();
 	}
 	Apply_Aggression(0);
