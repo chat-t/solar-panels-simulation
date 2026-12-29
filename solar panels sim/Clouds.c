@@ -108,6 +108,8 @@ void MoveClouds()
 	}
 }
 
+}
+
 void Cloud_Grid_Built()
 {
 	for (int i = 0; i < HEIGHT; i++)

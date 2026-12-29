@@ -44,11 +44,13 @@ int main() {
 			//MoveClouds();
 			print(false, 0, "\nLEGEND: "GREEN"# 12W "RESET_COLOR"Clean | "DIRTY_YELLOW_FG"# 10W"RESET_COLOR" Dusty | "ORANGE_FG"# 7W"RESET_COLOR" Heavy | "PANEL_GRAY"# 3W "RESET_COLOR"Very Dusty | " RED BLINK"# "RESET_DIM RESET_COLOR"Failed | "CYAN"~ "RESET_COLOR"Cloud");
 			print(false, 0, "ZONES: "RESIDENTIAL_BLUE"R Residental"RESET_COLOR" | "HOSPITAL_RED"H Hospital"RESET_COLOR" | "PANEL_GRAY"I Industrial"RESET_COLOR" |"GREEN" Green "RESET_COLOR"Fully supplied | "LIME"Yellow"RESET_COLOR" Shortage");
+			//for (int i = 0; i < panels.totalPanelCount; i++)
+			//	print(false, 0, "x: %d, y: %d", panels.panelArray[i].x, panels.panelArray[i].y);
 			print(true, 5, "ID   TYPE        SUPPLIED / DEMAND");
 			for (int i = 6; i < 15; i++)
 				print(true, i, "%s   %s\t%3d/%3d\t   %.1f%%%%  ", 
 					zones.items[i - 6].id, zones.items[i - 6].fullType, zones.items[i - 6].totalReceivedPower, zones.items[i - 6].demand, ceil(( (float) zones.items[i - 6].totalReceivedPower / (float) zones.items[i - 6].demand) * 100) > 100.0 ? 100 : ceil(((float)zones.items[i - 6].totalReceivedPower / (float)zones.items[i - 6].demand) * 100));
-			clearPrint(16);
+			clearPrint(19);
 			Sleep(1000 / 24);
 		}
 		if (beginTicks) {
