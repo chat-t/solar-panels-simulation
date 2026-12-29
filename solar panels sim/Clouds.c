@@ -106,6 +106,8 @@ void MoveClouds()
 			CloudInit(&Clouds[i], aggressionlevel, false);
 	}
 
+}
+
 void Cloud_Grid_Built()
 {
 	for (int i = 0; i < HEIGHT; i++)
