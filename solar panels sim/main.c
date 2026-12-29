@@ -53,7 +53,7 @@ int main() {
 			resetCursor();
 			print(false, 0, BOLD "SOLAR CITY GRID" RESET_DIM);
 			print(false, 0, "ESC: QUIT | Panels: %d/%d", panels.totalPanelCount, panelInventory);
-			print(false, 0, "FAILURE TIMER: "RED"%d"RESET_COLOR" (s), | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" | POWER: %d/%d W", 0, 0, panels.totalNominalOutput, totalDemand);
+			print(false, 0, "FAILURE TIMER: "RED"%d"RESET_COLOR" (s), | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" | POWER: %d/%d W", 0, aggressionlevel, panels.totalNominalOutput, totalDemand);
 			print(false, 0, "CITY GRID"SEVENTY_TWO_GREAT_SPACES"ZONE POWER");
 			Cloud_Grid_Built();
 			printGrid(grid);

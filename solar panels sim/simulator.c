@@ -334,9 +334,9 @@ void detectZonePower(Zones* zones, Panels* panels) {
 			if (distX > 2 || distY > 2) continue;
 			if (distX == 2 && distY == 2) continue;
 
-			print(true, 15, "p(%d,%d) x:%d-%d y:%d-%d d(%d,%d) ",
+			/*print(true, 15, "p(%d,%d) x:%d-%d y:%d-%d d(%d,%d) ",
 				panel.x, panel.y, left, right, top, bottom, distX, distY);
-			print(true, 16, "%s", distX + distY == 1 ? "fullPower" : "halfPower");
+			print(true, 16, "%s", distX + distY == 1 ? "fullPower" : "halfPower");*/
 
 			if (distX + distY == 1) {
 				sum += panel.nominalOutput;
