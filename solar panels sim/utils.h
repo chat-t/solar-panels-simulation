@@ -62,7 +62,7 @@ DEFINE_ARRAY(Zone, Zones)
 typedef struct {
 	int x;
 	int y;
-	float dustLevel;
+	int dustLevel;
 	int nominalOutput;
 	char panelCategory;
 	char nearestZoneid;
@@ -94,7 +94,7 @@ typedef enum {
 	BLOCK_panel_hDusty,
 	BLOCK_panel_vDusty,
 	BLOCK_panel_FAILED,
-	BLOCK_panel_covered,
+	//BLOCK_panel_covered,
 	BLOCK_zone,
 	BLOCK_CURSOR,
 	BLOCK_CLOUD,

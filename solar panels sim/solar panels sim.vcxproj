@@ -124,6 +124,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Clouds.c" />
+    <ClCompile Include="Dust.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="renderer.c" />
     <ClCompile Include="simulator.c" />
@@ -131,6 +132,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Clouds.h" />
+    <ClInclude Include="Dust.h" />
     <ClInclude Include="dynArrays.h" />
     <ClInclude Include="renderer.h" />
     <ClInclude Include="simulator.h" />

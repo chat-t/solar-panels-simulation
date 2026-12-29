@@ -1,6 +1,8 @@
 #include "utils.h"
 #include "simulator.h"
 #include "Clouds.h"
+#include "renderer.h"
+#include "Dust.h"
 
 void initGrid(char grid[HEIGHT][WIDTH]) {
 	grid[0][0] = BLOCK_CURSOR;
@@ -150,7 +152,7 @@ bool isFaulty(Zone zone, Zones zones) {
 	}
 	return false;
 }
-
+aggressionlevel = 2;
 void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 	
 	switch (input) {
@@ -158,11 +160,22 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 			*pause = true;
 		} break;
 
-		case '+': 
-		case '-': 
-			aggressioncontrol(input);
-		 break;
-
+		case '+':
+			 if (aggressionlevel < 5)
+			 {
+				 aggressionlevel += 1;
+				 Apply_Aggression(false);
+				 //print(false, 0, " | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" | ", 0, aggressionlevel);
+			 }
+					 break;
+		 case '-':
+			 if (aggressionlevel > 1)
+			 {
+				 aggressionlevel -= 1;
+				 Apply_Aggression(false);
+				 //print(false, 0, " | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" | ", 0, aggressionlevel);
+			 }break;
+				 
 		case 'l': {
 		};
 		case 'L': {
@@ -247,7 +260,7 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 				Panel tempPanel;
 				tempPanel.x = cursorPosX;
 				tempPanel.y = cursorPosY;
-				tempPanel.dustLevel = 0.0;
+				tempPanel.dustLevel = 0;
 				tempPanel.nominalOutput = 12;
 				tempPanel.panelCategory = 'C';
 				if (panels->totalPanelCount + 1 > panels->currentArraySize) {
@@ -284,7 +297,7 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 		};
 		case 'Q': {
 			(*pause) = !(*pause);
-		}
+		} break;
 
 		case '\033': {
 			alive = false;

@@ -1,6 +1,7 @@
 #include "utils.h"
 #include "Clouds.h"
 #include "renderer.h"
+#include "Dust.h"
 
 void printGrid(char grid[HEIGHT][WIDTH])
 
@@ -84,15 +85,45 @@ void printGrid(char grid[HEIGHT][WIDTH])
 			case BLOCK_panel: {
 
 				if (Cloud_Grid[y][x] == 1)
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN_BG GREEN PANEL RESET_COLOR);
+				else
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG GREEN PANEL RESET_COLOR);
+			} break;
+
+			case BLOCK_panel_Dusty: {
+				if (Cloud_Grid[y][x] == 1)
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN_BG DIRTY_YELLOW_FG PANEL RESET_COLOR);
+				else
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG DIRTY_YELLOW_FG PANEL RESET_COLOR);
+			} break;
+
+
+			case BLOCK_panel_hDusty: {
+				if (Cloud_Grid[y][x] == 1)
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN_BG ORANGE_FG PANEL RESET_COLOR);
+				else
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG ORANGE_FG PANEL RESET_COLOR);
+			} break;
+
+			case BLOCK_panel_vDusty: {
+				if (Cloud_Grid[y][x] == 1)
 					offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN_BG PANEL_GRAY PANEL RESET_COLOR);
 				else
 					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG PANEL_GRAY PANEL RESET_COLOR);
 			} break;
 
+			case BLOCK_panel_FAILED: {
+				if (Cloud_Grid[y][x] == 1)
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, CYAN_BG RED BLINK PANEL RESET_COLOR);
+				else
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, GAME_BG RED BLINK PANEL RESET_COLOR);
+			} break;
+
+			
 			case BLOCK_CURSOR: {
 
 				if (Cloud_Grid[y][x] == 1)
-					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLINK CYAN_BG CLOUD RESET_COLOR);
+					offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLACK CYAN_BG CLOUD RESET_COLOR);
 				else
 				offset += sprintf_s(buf + offset, BUF_SIZE - offset, BLINK FAKE_TRANSLUCENT CURSOR RESET_COLOR);
 			} break;

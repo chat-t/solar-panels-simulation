@@ -9,6 +9,7 @@
 #define CYAN_BG				RGB_BG(0,255,255)
 #define RED					RGB_FG(255,0,0)
 #define GAME_BG				RGB_BG(0,0,0)
+#define BLACK				RGB_FG(0,0,0)
 #define DARK_GRAY_BG		RGB_BG(45,44,40)
 #define PANEL_GRAY			RGB_FG(185,187,180)
 #define RESIDENTIAL_BLUE	RGB_FG(101, 195, 246)

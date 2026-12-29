@@ -47,7 +47,7 @@ void CloudInit(Cloud* cloud, int aggressionlevel, bool scatter_clouds)
 	cloud->active = true;
 }
 
-void aggressioncontrol(char input)
+int aggressioncontrol(char input)
 {
 	switch (input)
 	{
@@ -66,6 +66,7 @@ void aggressioncontrol(char input)
 		}
 		break;
 	}
+	return aggressionlevel;
 }
 
 void Apply_Aggression(bool firstframe)
@@ -105,6 +106,7 @@ void MoveClouds()
 		if (Clouds[i].x >= WIDTH)
 			CloudInit(&Clouds[i], aggressionlevel, false);
 	}
+}
 
 void Cloud_Grid_Built()
 {
@@ -125,6 +127,7 @@ void Cloud_Grid_Built()
 			}
 	}
 }
+
 
 void DrawClouds()
 {

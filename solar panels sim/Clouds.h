@@ -20,7 +20,6 @@ int maxwidth(int aggressionlevel);
 int minheight(int aggressionlevel);
 int maxheight(int aggressionlevel);
 void CloudInit(Cloud* cloud, int aggressionlevel, bool scatter_clouds);
-void aggressioncontrol(char input);
 void Apply_Aggression(bool firstframe);
 void MoveClouds();
 void DrawClouds();
