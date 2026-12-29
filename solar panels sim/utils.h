@@ -8,6 +8,7 @@
 #include<stdlib.h>
 #include<string.h>
 #include<stdbool.h>
+#include<stdarg.h>
 #include<time.h>
 #include<conio.h>
 #include<ctype.h>
@@ -21,12 +22,14 @@
 #define WIDTH 72
 #define OUTAGE 1011
 #define FULL 1012
+#define MSG_SIZE 1024
 #define Max_Cloud_Number 11
 
 #define ZONE_HEIGHT 7
 #define ZONE_WIDTH 9
-
 #define ZONE_MARGIN 2
+
+#define CLEAR_REMAINING_LINE "\033[K"
 
 #define clearScreen() printf("\033[H\033[J")
 #define gotoxy(x,y) printf("\033[%d;%dH", (y), (x))
@@ -42,7 +45,8 @@ extern int cursorPosX;
 extern int cursorPosY;
 extern char prevObject;
 extern int panelInventory;
-extern int panelCount;
+extern int totalDemand;
+extern bool alive;
 
 typedef struct {
 	int demand;
@@ -50,6 +54,7 @@ typedef struct {
 	int yPos;
 	int totalReceivedPower;
 	char type;
+	char fullType[20];
 	char id[5];
 } Zone;
 DEFINE_ARRAY(Zone, Zones)
@@ -62,8 +67,13 @@ typedef struct {
 	char panelCategory;
 	char nearestZoneid;
 } Panel;
-DEFINE_ARRAY(Panel, Panels)
 
+typedef struct {
+	int totalNominalOutput;
+	int totalPanelCount;
+	int currentArraySize;
+	Panel* panelArray;
+} Panels;
 
 typedef enum {
 	BLOCK_empty,
@@ -92,8 +102,9 @@ typedef enum {
 
 const char* intToStr(int num);
 void waitTillInput();
-void DevMsg(char* msg);
-void print(char* msg);
+void DevMsg(int type, char* msg, ...);
+void print(bool side, int row,char* fmt, ...);
+void clearPrint(int clearAt);
 int panelAtPos(int x, int y,Panel* panel ,Panels* panels);
 
 #endif

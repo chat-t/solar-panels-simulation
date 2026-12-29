@@ -2,7 +2,6 @@
 #include "simulator.h"
 #include "Clouds.h"
 
-
 void initGrid(char grid[HEIGHT][WIDTH]) {
 	grid[0][0] = BLOCK_CURSOR;
 	for (int y = 1; y < HEIGHT; y++) {
@@ -20,11 +19,13 @@ void initZones(Zones* zones) {
 	/// Generate 4 random residential zones.
 	for (int i = 0; i < 4; i++) {
 		Zone Residential;
-		Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
-		Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
+		Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN;
+		Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN;
 		Residential.demand = (rand() % 31) + 10;
 		Residential.type = 'R';
+		strcpy(Residential.fullType, "Residential");
 		sprintf_s(Residential.id, 5 * sizeof(char), "R%d", i);
+		Residential.totalReceivedPower = 0;
 		while (isFaulty(Residential, *zones)) {
 			Residential.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
 			Residential.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
@@ -40,6 +41,9 @@ void initZones(Zones* zones) {
 		Industrial.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN;
 		Industrial.demand = (rand() % 31) + 20;
 		Industrial.type = 'I';
+		strcpy(Industrial.fullType, "Industrial");
+		sprintf_s(Industrial.id, 5 * sizeof(char), "I%d", i);
+		Industrial.totalReceivedPower = 0;
 		while (isFaulty(Industrial, *zones)) {
 			Industrial.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
 			Industrial.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
@@ -55,6 +59,9 @@ void initZones(Zones* zones) {
 		Hospital.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
 		Hospital.demand = (rand() % 151) + 50;
 		Hospital.type = 'H';
+		strcpy(Hospital.fullType, "Hospital");
+		sprintf_s(Hospital.id, 5 * sizeof(char), "H%d", i);
+		Hospital.totalReceivedPower = 0;
 		while (isFaulty(Hospital, *zones)) {
 			Hospital.xPos = (rand() % (WIDTH - ZONE_WIDTH - ZONE_MARGIN)) + ZONE_MARGIN ;
 			Hospital.yPos = (rand() % (HEIGHT - ZONE_HEIGHT - ZONE_MARGIN)) + ZONE_MARGIN ;
@@ -73,7 +80,10 @@ int calculateTotalDemand(Zones* zones) {
 }
 
 void initPanels(Panels* panels) {
-	ArrayInit(panels, 0);
+	panels->totalNominalOutput = 0;
+	panels->totalPanelCount = 0;
+	panels->currentArraySize = 1;
+	panels->panelArray = malloc(panels->currentArraySize * sizeof(Panel));
 }
 
 void insertZone(char grid[HEIGHT][WIDTH], Zone zone, int mode) {
@@ -122,7 +132,8 @@ void insertZone(char grid[HEIGHT][WIDTH], Zone zone, int mode) {
 	grid[y + h / 2 + 1][x + h / 2 + 1] = (demandStr[1] == 0) ? '0' : demandStr[1];
 	grid[y + h / 2 + 1][x + h / 2 + 2] = (demandStr[0] == 0) ? '0' : demandStr[0];
 	grid[y + h / 2 + 1][x + h / 2 + 3] = 'W';
-	grid[y + h/2 - 1][x + w/2] = zone.type;
+	grid[y + h/2 - 1][x + w/2] = zone.id[0];
+	grid[y + h/2 - 1][x + w/2 + 1] = zone.id[1];
 }
 
 bool isFaulty(Zone zone, Zones zones) {
@@ -230,7 +241,7 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 		case 'p': {
 		};
 		case 'P': {
-			if (prevObject == BLOCK_empty && panelCount < panelInventory) {
+			if (prevObject == BLOCK_empty && (panels->totalPanelCount < panelInventory)) {
 				grid[cursorPosY][cursorPosX] = BLOCK_panel;
 				prevObject = BLOCK_panel;
 				Panel tempPanel;
@@ -239,19 +250,33 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 				tempPanel.dustLevel = 0.0;
 				tempPanel.nominalOutput = 12;
 				tempPanel.panelCategory = 'C';
-				ArrayPush(panels, tempPanel);
+				if (panels->totalPanelCount + 1 > panels->currentArraySize) {
+					panels->currentArraySize *= 2;
+					panels->panelArray= malloc(panels->currentArraySize * 2 * sizeof(Panel));
+					if (!panels->panelArray) {
+						print(true, 3, "Couldn't allocate memory for panels!");
+						exit(EXIT_FAILURE);
+					}
+				}
+				panels->panelArray[panels->totalPanelCount] = tempPanel;
+				panels->totalNominalOutput += 12;
+				panels->totalPanelCount++;
 				detectZonePower(zones, panels);
 			}
 		} break;
 
 		case 'r':
 		case 'R': {
-			if (prevObject == BLOCK_panel && panelCount > 0) {
+			if (prevObject == BLOCK_panel && panels->totalPanelCount > 0) {
 				prevObject = BLOCK_empty;
-				panelCount--;
 				Panel res;
 				int i = panelAtPos(cursorPosX, cursorPosY, &res, panels);
-				ArrayRemoveAt(panels, i);
+				if (i != 1) {
+					grid[cursorPosY][cursorPosY] = BLOCK_empty;
+					panels->panelArray[i].x = NULL;
+					panels->panelArray[i].y = NULL;
+					panels->totalPanelCount--;
+				}
 			}
 		} break;
 
@@ -262,7 +287,7 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 		}
 
 		case '\033': {
-			exit(EXIT_SUCCESS);
+			alive = false;
 		}
 	}
 }
@@ -270,49 +295,22 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 void detectZonePower(Zones* zones, Panels* panels) {
 	for (int i = 0; i < zones->size; i++) {
 		Zone tempZone = zones->items[i];
-
-		int minX = tempZone.xPos - 2;
-		int minY = tempZone.yPos - 2;
-
-		int maxX = tempZone.xPos + ZONE_WIDTH + 1;
-		int maxY = tempZone.yPos + ZONE_HEIGHT + 1;
-
-		minX < 0 ? 0 : minX;
-		minY < 0 ? 0 : minY;
-
-		maxX >= WIDTH ? WIDTH - 1 : maxX;
-		maxY >= HEIGHT ? HEIGHT - 1 : maxY;
-
+		int x = tempZone.xPos;
+		int y = tempZone.yPos;
 		int sum = 0;
+		for (int i = 0; i < panels->totalPanelCount; i++) {
+			int distX = abs(x - panels->panelArray[i].x);
+			int distY = abs(y - panels->panelArray[i].y);
 
-		for (int j = minY; j <= maxY; j++) {
-			for (int k = minX; k <= maxX; k++) {
-				if (!(grid[j][k] == BLOCK_panel)) continue;
-
-				if (
-					(
-						j == minY || 
-						k == minX || 
-						k == minX + WIDTH + 2 || 
-						j == minY + HEIGHT + 2
-						) || 
-					(j == minY + 1 && k == minX + 1) ||
-					(j == minY + HEIGHT + 2 && k == minX + WIDTH + 2)
-					) {
-					Panel tempPanel;
-					if (!panelAtPos(k, j, &tempPanel, panels)) continue;
-					sum += tempPanel.nominalOutput / 2;
-				}
-				else if (j == minY + 1 || k == minX + 1) {
-					Panel tempPanel;
-					if (!panelAtPos(k, j, &tempPanel, panels)) continue;
-					sum += tempPanel.nominalOutput;
-				}
-			}
+			if (distX > 2 || distY > 2) continue;
+			if (distX == distY && distX == 1 && distY == 1) sum += panels->panelArray[i].nominalOutput / 2;
+			if ((distX == 2 || distY == 2) && (distX != distY)) sum += panels->panelArray[i].nominalOutput / 2;
+			if ((distX == 1 && distY != 2) || (distY == 1 && distX != 2)) sum += panels->panelArray[i].nominalOutput;
 		}
+		
+
 		zones->items[i].totalReceivedPower = sum;
-		if (zones->items[i].totalReceivedPower >= zones->items[i].demand)
-			insertZone(grid, zones->items[i], FULL);
+		zones->items[i].totalReceivedPower >= zones->items[i].demand ? insertZone(grid, zones->items[i], FULL) : insertZone(grid, zones->items[i], OUTAGE);
 
 		//int x = tempZone.xPos - 2;
 		//int y = tempZone.yPos - 2;

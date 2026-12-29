@@ -6,45 +6,71 @@
 int cursorPosX = 0;
 int cursorPosY = 0;
 int panelInventory = 0;
-int panelCount = 0;
 char prevObject = BLOCK_empty;
 char grid[HEIGHT][WIDTH];
+bool alive = true;
+
 
 Cloud Clouds[Max_Cloud_Number];
 int Cloud_Grid[HEIGHT][WIDTH];
+int aggressionlevel = 2;
+int totalDemand;
+
 
 int main() {
 	/// Game loop
 	SetConsoleOutputCP(CP_UTF8);
-	bool Running = false;
+	bool beginTicks = false;
 	Zones zones;
 	Panels panels;
 	initPanels(&panels);
 	initGrid(grid);
 	initZones(&zones);
-	int totalDemand = calculateTotalDemand(&zones);
 	hideCursor();
-	panelInventory = (int)ceil((float) totalDemand / 12.0 * 1.10);
+	totalDemand = calculateTotalDemand(&zones);
+	panelInventory = (int) ceil((float) totalDemand / 12.0 * 1.10);
 	enableAlternateConsole();
-	printGrid(grid);
-	Apply_Aggression(1);
-	while (true) {
-		if (Running) {
+	while (alive) {
+		if (!beginTicks) {
 			resetCursor();
-			printf("Panels: %d/%d\n", panelCount, panelInventory);
-
+			print(false, 0, BOLD "SOLAR CITY GRID" RESET_DIM);
+			print(false, 0, "ENTER: START | Panels: %d/%d", panels.totalPanelCount, panelInventory);
+			print(false, 0, "FAILURE TIMER: "RED"%d"RESET_COLOR" (s), | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" | POWER: %d/%d W", 0, aggressionlevel, panels.totalNominalOutput, totalDemand);
+			print(false, 0, "CITY GRID"SEVENTY_TWO_GREAT_SPACES"ZONE POWER: ");
 			printGrid(grid);
+			print(false, 0, "\nLEGEND: "GREEN"# 12W "RESET_COLOR"Clean | "DIRTY_YELLOW_FG"# 10W"RESET_COLOR" Dusty | "ORANGE_FG"# 7W"RESET_COLOR" Heavy | "PANEL_GRAY"# 3W "RESET_COLOR"Very Dusty | " RED BLINK"# "RESET_DIM RESET_COLOR"Failed | "CYAN"~ "RESET_COLOR"Cloud");
+			print(false, 0, "ZONES: "RESIDENTIAL_BLUE"R Residental"RESET_COLOR" | "HOSPITAL_RED"H Hospital"RESET_COLOR" | "PANEL_GRAY"I Industrial"RESET_COLOR" |"GREEN" Green "RESET_COLOR"Fully supplied | "LIME"Yellow"RESET_COLOR" Shortage");
+			print(true, 5, "ID   TYPE        SUPPLIED / DEMAND");
+			for (int i = 6; i < 15; i++)
+				print(true, i, "%s   %s\t%3d/%3d\t   %.1f%%%%  ", 
+					zones.items[i - 6].id, zones.items[i - 6].fullType, zones.items[i - 6].totalReceivedPower, zones.items[i - 6].demand, ceil(( (float) zones.items[i - 6].totalReceivedPower / (float) zones.items[i - 6].demand) * 100) > 100.0 ? 100 : ceil(((float)zones.items[i - 6].totalReceivedPower / (float)zones.items[i - 6].demand) * 100));
+			clearPrint(16);
+			Sleep(1000 / 24);
+		}
+		if (beginTicks) {
+			resetCursor();
+			print(false, 0, BOLD "SOLAR CITY GRID" RESET_DIM);
+			print(false, 0, "ESC: QUIT | Panels: %d/%d", panels.totalPanelCount, panelInventory);
+			print(false, 0, "FAILURE TIMER: "RED"%d"RESET_COLOR" (s), | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" | POWER: %d/%d W", 0, 0, panels.totalNominalOutput, totalDemand);
+			print(false, 0, "CITY GRID"SEVENTY_TWO_GREAT_SPACES"ZONE POWER");
+			Cloud_Grid_Built();
+			printGrid(grid);
+			print(false, 0, "\nLEGEND: "GREEN"# 12W "RESET_COLOR"Clean | "DIRTY_YELLOW_FG"# 10W"RESET_COLOR" Dusty | "ORANGE_FG"# 7W"RESET_COLOR" Heavy | "PANEL_GRAY"# 3W "RESET_COLOR"Very Dusty | " RED BLINK"# "RESET_DIM RESET_COLOR"Failed | "CYAN"~ "RESET_COLOR"Cloud");
+			print(false, 0, "ZONES: "RESIDENTIAL_BLUE"R Residental"RESET_COLOR" | "HOSPITAL_RED"H Hospital"RESET_COLOR" | "PANEL_GRAY"I Industrial"RESET_COLOR" |"GREEN" Green "RESET_COLOR"Fully supplied | "LIME"Yellow"RESET_COLOR" Shortage");
+			print(true, 5, "ID   TYPE        SUPPLIED / DEMAND");
+			for (int i = 6; i < 15; i++)
+				print(true, i, "%s   %s\t%3d/%3d\t    %.1f%%%%  ", zones.items[i - 6].id, zones.items[i - 6].fullType, zones.items[i - 6].totalReceivedPower, zones.items[i - 6].demand, ceil((zones.items[i - 6].totalReceivedPower / zones.items[i - 6].demand) * 100));
+			clearPrint(18);
+			MoveClouds();
 			Sleep(250);
 		}
 		if (_kbhit()) {
-			processInput(_getch(), &Running, &zones, &panels);
+			processInput(_getch(), &beginTicks, &zones, &panels);
 		}
-		
-		DrawClouds();
-		MoveClouds();
 	}
-	Apply_Aggression(0);
-	disableAlternateConsole();	
+	disableAlternateConsole();
+	clearScreen();
+	printf("New message should appear here!\n");
 	waitTillInput();
 }
 

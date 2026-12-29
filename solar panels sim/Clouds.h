@@ -23,5 +23,6 @@ void CloudInit(Cloud* cloud, int aggressionlevel, bool scatter_clouds);
 void aggressioncontrol(char input);
 void Apply_Aggression(bool firstframe);
 void MoveClouds();
+void DrawClouds();
 void Cloud_Grid_Built();
 #endif
