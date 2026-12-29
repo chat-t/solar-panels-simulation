@@ -252,7 +252,9 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 				tempPanel.panelCategory = 'C';
 				if (panels->totalPanelCount + 1 > panels->currentArraySize) {
 					panels->currentArraySize *= 2;
-					panels->panelArray= malloc(panels->currentArraySize * 2 * sizeof(Panel));
+					Panel* temp = realloc(panels->panelArray, panels->currentArraySize * 2 * sizeof(Panel));
+					if (temp == NULL) exit(EXIT_FAILURE);
+					panels->panelArray = temp;
 					if (!panels->panelArray) {
 						print(true, 3, "Couldn't allocate memory for panels!");
 						exit(EXIT_FAILURE);
@@ -268,16 +270,23 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 		case 'r':
 		case 'R': {
 			if (prevObject == BLOCK_panel && panels->totalPanelCount > 0) {
-				prevObject = BLOCK_empty;
+				print(true, 18, "removed a panel!");
 				Panel res;
 				int i = panelAtPos(cursorPosX, cursorPosY, &res, panels);
-				if (i != 1) {
+				if (i != -1) {
+					prevObject = BLOCK_empty;
+					print(true, 17, "i: %d", i);
 					grid[cursorPosY][cursorPosY] = BLOCK_empty;
 					panels->panelArray[i].x = NULL;
 					panels->panelArray[i].y = NULL;
+					panels->totalNominalOutput -= panels->panelArray[i].nominalOutput;
 					panels->totalPanelCount--;
 				}
+				else if (i == -1) {
+					print(true, 18, "can't remove here!");
+				}
 			}
+			detectZonePower(zones, panels);
 		} break;
 
 		case 'q': {
@@ -295,17 +304,46 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 void detectZonePower(Zones* zones, Panels* panels) {
 	for (int i = 0; i < zones->size; i++) {
 		Zone tempZone = zones->items[i];
-		int x = tempZone.xPos;
-		int y = tempZone.yPos;
-		int sum = 0;
-		for (int i = 0; i < panels->totalPanelCount; i++) {
-			int distX = abs(x - panels->panelArray[i].x);
-			int distY = abs(y - panels->panelArray[i].y);
+		int left = tempZone.xPos, right = left + ZONE_WIDTH - 1;
+		int top = tempZone.yPos, bottom = top + ZONE_HEIGHT - 1;
 
+		int sum = 0;
+
+		for (int i = 0; i < panels->totalPanelCount; i++) {
+			Panel panel = panels->panelArray[i];
+			int distX = 0;
+			int distY = 0;
+
+			/// Checking how close the panel is to the zone (X)
+			if (panel.x < left) {
+				distX = left - panel.x;
+			}
+			else if (panel.x > right) {
+				distX = panel.x - right;
+			}
+
+			/// Checking how close the panel is to the zone (Y)
+			if (panel.y < top) {
+				distY = top - panel.y;
+			}
+			else if (panel.y > bottom) {
+				distY = panel.y - bottom;
+			}
+
+			/// excluding the really far ones. wallahi ana ely kateb me4 el AI
 			if (distX > 2 || distY > 2) continue;
-			if (distX == distY && distX == 1 && distY == 1) sum += panels->panelArray[i].nominalOutput / 2;
-			if ((distX == 2 || distY == 2) && (distX != distY)) sum += panels->panelArray[i].nominalOutput / 2;
-			if ((distX == 1 && distY != 2) || (distY == 1 && distX != 2)) sum += panels->panelArray[i].nominalOutput;
+			if (distX == 2 && distY == 2) continue;
+
+			print(true, 15, "p(%d,%d) x:%d-%d y:%d-%d d(%d,%d) ",
+				panel.x, panel.y, left, right, top, bottom, distX, distY);
+			print(true, 16, "%s", distX + distY == 1 ? "fullPower" : "halfPower");
+
+			if (distX + distY == 1) {
+				sum += panel.nominalOutput;
+			}
+			else if (distX + distY == 2) {
+				sum += panel.nominalOutput / 2;
+			}
 		}
 		
 
