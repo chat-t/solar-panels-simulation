@@ -36,9 +36,10 @@ int main() {
 	while (alive) {
 		if (!beginTicks) {
 			resetCursor();
+			//Dust_Control(&panels);
 			print(false, 0, BOLD "SOLAR CITY GRID" RESET_DIM);
 			print(false, 0, "ENTER: START | Panels: %d/%d", panels.totalPanelCount, panelInventory);
-			print(false, 0, "FAILURE TIMER: "RED"%d"RESET_COLOR" s | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" (+/-) | POWER: %d/%d W", 20, aggressionlevel, panels.totalNominalOutput, totalDemand);
+			print(false, 0, "FAILURE TIMER: "RED"%d"RESET_COLOR" s | CLOUD AGGRESSION: "CYAN"%d/5"RESET_COLOR" (+/-) | POWER: %d/%d W", (int) Failure_Counter, aggressionlevel, panels.totalNominalOutput, totalDemand);
 			print(false, 0, "CITY GRID"SEVENTY_TWO_GREAT_SPACES"ZONE POWER: ");
 			printGrid(grid);
 			//MoveClouds();
@@ -50,6 +51,7 @@ int main() {
 			for (int i = 6; i < 15; i++)
 				print(true, i, "%s   %s\t%3d/%3d\t   %.1f%%%%  ", 
 					zones.items[i - 6].id, zones.items[i - 6].fullType, zones.items[i - 6].totalReceivedPower, zones.items[i - 6].demand, ceil(( (float) zones.items[i - 6].totalReceivedPower / (float) zones.items[i - 6].demand) * 100) > 100.0 ? 100 : ceil(((float)zones.items[i - 6].totalReceivedPower / (float)zones.items[i - 6].demand) * 100));
+			print(true, 18, "total panel output: %d", panels.totalNominalOutput);	
 			clearPrint(19);
 			Sleep(1000 / 24);
 		}
@@ -68,7 +70,8 @@ int main() {
 			print(true, 5, "ID   TYPE        SUPPLIED / DEMAND");
 			for (int i = 6; i < 15; i++)
 				print(true, i, "%s   %s\t%3d/%3d\t    %.1f%%%%  ", zones.items[i - 6].id, zones.items[i - 6].fullType, zones.items[i - 6].totalReceivedPower, zones.items[i - 6].demand, ceil((zones.items[i - 6].totalReceivedPower / zones.items[i - 6].demand) * 100));
-			clearPrint(18);
+			print(true, 18, "total panel output: %d", panels.totalNominalOutput);
+			clearPrint(19);
 			if (Failure_Counter <= 0.0)
 			{
 				alive = false;

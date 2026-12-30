@@ -306,7 +306,19 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 		case 'R': {
 			Panel res;
 			int pos = panelAtPos(cursorPosX, cursorPosY, &res, panels);
-			res.nominalOutput = 12;
+			if(res.panelCategory=='F')
+			{
+				res.nominalOutput = 12;
+			}
+		} break;
+		case 'c':
+		case 'C': {
+			Panel res;
+			int pos = panelAtPos(cursorPosX, cursorPosY, &res, panels);
+			if (res.panelCategory != 'F')
+			{
+				res.nominalOutput = 12;
+			}
 		} break;
 
 		case 'q': {
