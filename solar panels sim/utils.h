@@ -47,6 +47,7 @@ extern char prevObject;
 extern int panelInventory;
 extern int totalDemand;
 extern bool alive;
+extern float Failure_Counter;
 
 typedef struct {
 	int demand;

@@ -6,9 +6,9 @@
 
 void Dust_Control(Panels* panels)
 {
+	panels->totalNominalOutput = 0;
 	for (int i = 0; i < panels->totalPanelCount; i++)
 	{
-		panels->totalNominalOutput = 0;
 
 		if (panels->panelArray[i].dustLevel >= 0 && panels->panelArray[i].dustLevel <= 25)
 		{
