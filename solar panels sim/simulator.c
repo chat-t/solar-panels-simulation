@@ -280,8 +280,8 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 			}
 		} break;
 
-		case 'r':
-		case 'R': {
+		case 'x':
+		case 'X': {
 			if (prevObject == BLOCK_panel && panels->totalPanelCount > 0) {
 				print(true, 18, "removed a panel!");
 				Panel res;
@@ -300,6 +300,13 @@ void processInput(char input, bool* pause, Zones* zones, Panels* panels) {
 				}
 			}
 			detectZonePower(zones, panels);
+		} break;
+
+		case 'r':
+		case 'R': {
+			Panel res;
+			int pos = panelAtPos(cursorPosX, cursorPosY, &res, panels);
+			res.nominalOutput = 12;
 		} break;
 
 		case 'q': {
