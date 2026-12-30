@@ -81,6 +81,14 @@ int calculateTotalDemand(Zones* zones) {
 	return totalDemand;
 }
 
+int calculateTotalRecievedPower(Zones* zones) {
+	int totalRCP = 0;
+	for (int i = 0; i < zones->size; i++) {
+		totalRCP += zones->items[i].totalReceivedPower;
+	}
+	return totalRCP;
+}
+
 void initPanels(Panels* panels) {
 	panels->totalNominalOutput = 0;
 	panels->totalPanelCount = 0;
@@ -379,7 +387,7 @@ void detectZonePower(Zones* zones, Panels* panels) {
 		}
 		
 
-		zones->items[i].totalReceivedPower = sum;
+		zones->items[i].totalReceivedPower = sum > zones->items[i].demand ? zones->items[i].demand : sum;
 		zones->items[i].totalReceivedPower >= zones->items[i].demand ? insertZone(grid, zones->items[i], FULL) : insertZone(grid, zones->items[i], OUTAGE);
 
 		//int x = tempZone.xPos - 2;
