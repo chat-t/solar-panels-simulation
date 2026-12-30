@@ -65,7 +65,9 @@ void Dust_Control(Panels* panels)
 int Failure_Counter_Updated(int* supply, int* demand,float *Failure_Counter)
 {
 	float SupplyperDemand = (float)(*supply) / (float)(*demand);
-	if (SupplyperDemand < 0.7)
+	if (SupplyperDemand >= 0.7)
+		*Failure_Counter = 20;
+	else if (SupplyperDemand < 0.7)
 		*Failure_Counter -= 0.25;
 	else if (SupplyperDemand == 0.0)
 		*Failure_Counter = 0.0;
