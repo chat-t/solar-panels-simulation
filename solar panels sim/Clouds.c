@@ -108,7 +108,6 @@ void MoveClouds()
 	}
 }
 
-}
 
 void Cloud_Grid_Built()
 {
