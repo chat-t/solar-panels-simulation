@@ -47,6 +47,9 @@ extern char prevObject;
 extern int panelInventory;
 extern int totalDemand;
 extern bool alive;
+extern int Cloud_Grid[HEIGHT][WIDTH];
+extern int aggressionlevel;
+extern float Failure_Counter;
 
 typedef struct {
 	int demand;
